@@ -674,21 +674,18 @@ function Draw(props: {
                   );
                 })}
               </div>
-              <div className="oracle-fan-scroll" aria-label="78 张盖牌，左右滑动并按直觉点选">
-                <div className="oracle-fan" style={{ width: 120 + deck.length * 14 }}>
+              <div className="oracle-deck-tray" aria-label="78 张盖牌牌库，上下滑动并按直觉点选">
+                <div className="oracle-deck-grid">
                   {deck.map((_, index) => {
                     const selected = pickedIdx.includes(index);
                     const order = pickedIdx.indexOf(index);
-                    const center = (deck.length - 1) / 2;
-                    const angle = (index - center) * 0.92;
                     return (
                       <button key={index} type="button" disabled={selected}
                         aria-label={selected ? `已选第 ${order + 1} 张` : `选择第 ${index + 1} 张盖牌`}
                         onClick={() => pick(index)}
-                        className={`oracle-fan-card ${selected ? "is-picked" : ""}`}
-                        style={{ left: 20 + index * 14, zIndex: selected ? 90 : deck.length - index,
-                          ["--angle" as string]: `${angle}deg` }}>
-                        <CardBack w={62} small />
+                        className={`oracle-deck-card ${selected ? "is-picked" : ""}`}
+                        style={{ ["--i" as string]: index }}>
+                        <CardBack w={48} small />
                         {selected && <span className="oracle-pick-badge">{order + 1}</span>}
                       </button>
                     );
