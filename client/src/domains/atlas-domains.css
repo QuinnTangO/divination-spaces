@@ -445,3 +445,11 @@ body .space-panel h1, body .space-panel h2, body .space-panel h3 { letter-spacin
 .oracle-deck-card:not(:disabled):hover { transform: translateY(-3px); filter: drop-shadow(0 9px 10px rgba(3, 2, 10, 0.48)) brightness(1.1); }
 .oracle-deck-card.is-picked { transform: translateY(-2px); opacity: 0.82; filter: drop-shadow(0 0 8px rgba(240, 207, 150, 0.55)); }
 .oracle-deck-card.is-picked > div { outline: 2px solid #f0cf96; outline-offset: 1px; }
+
+/* iOS 原生 date/time 控件不服从 width 约束会撑出卡片，强制收窄对齐 */
+.panel-qizheng input[type="date"], .panel-qizheng input[type="time"] {
+  -webkit-appearance: none; appearance: none; display: block;
+  width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box;
+}
+.panel-qizheng input[type="date"]::-webkit-date-and-time-value,
+.panel-qizheng input[type="time"]::-webkit-date-and-time-value { text-align: left; }
