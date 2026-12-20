@@ -2,5 +2,6 @@
 @import "tailwindcss-safe-area";
 @import "./domains/legacy.css";
 @import "./shell/atlas.css";
+@import "./shell/volume-tabs.css";
 @import "./domains/atlas-domains.css";
 @source "./";

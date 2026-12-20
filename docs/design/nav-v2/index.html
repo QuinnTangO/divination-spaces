@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星象典藏 · 导航重构 v2 设计稿</title>
+<style>
+:root{
+  --night:#151729; --night-soft:#24233c; --night-deep:#0d0f1d;
+  --paper:#f8f2e6; --paper-warm:#efe5d3; --paper-raised:#fffaf0;
+  --gilt:#e3c18d; --gilt-deep:#b68a52; --gilt-pale:#f3dfba;
+  --cinnabar:#a74b39; --ink:#332e33; --ink-strong:#211f26;
+  --muted:#7d6f60; --muted-soft:#a29483; --hairline:#ddcfb8; --hairline-soft:#ece2d1;
+  --tarot:#8e3c34; --liuyao:#2e5b50; --qizheng:#4b5b86;
+  --book:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",serif;
+  --roman:Baskerville,"Times New Roman",Georgia,serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0; font-family:var(--sans); color:#efe7da; background:#0b0d18;
+  background-image:
+    radial-gradient(900px 520px at 78% -10%, #2b2340 0%, transparent 62%),
+    radial-gradient(760px 480px at 8% 8%, #1b2136 0%, transparent 60%);
+  background-attachment:fixed;
+}
+.sheet{width:min(100%,1480px); margin:auto; padding:34px clamp(16px,3vw,44px) 72px}
+
+/* ---------- 页面头 ---------- */
+.masthead{display:flex; align-items:flex-end; justify-content:space-between; gap:20px; flex-wrap:wrap;
+  padding-bottom:22px; border-bottom:1px solid rgba(227,193,141,.22); margin-bottom:30px}
+.masthead h1{margin:0; font:600 27px/1.3 var(--book); letter-spacing:.16em; color:var(--gilt-pale)}
+.masthead h1 em{font-style:normal; color:#8d7f92}
+.masthead p{margin:7px 0 0; font-size:13px; letter-spacing:.06em; color:#a89cae}
+.masthead .stamp{display:flex; align-items:center; gap:10px; font:11px/1 var(--roman); letter-spacing:.24em;
+  color:#c9b189; border:1px solid rgba(227,193,141,.3); border-radius:30px; padding:9px 16px}
+
+/* ---------- 分区 ---------- */
+.chapter{margin-top:44px}
+.chapter > h2{display:flex; align-items:center; gap:14px; margin:0 0 6px; font:600 17px/1.4 var(--book);
+  letter-spacing:.12em; color:#f0e3cc}
+.chapter > h2 i{font:normal 12px/1 var(--roman); letter-spacing:.2em; color:#8f7f6a}
+.chapter > h2::after{content:''; flex:1; height:1px; background:linear-gradient(90deg,rgba(227,193,141,.35),transparent)}
+.chapter > .lede{margin:0 0 22px; font-size:13.5px; line-height:1.85; color:#a89cae; max-width:76ch}
+
+/* ---------- 手机架 ---------- */
+.stage{display:flex; gap:clamp(16px,2.4vw,34px); flex-wrap:wrap; align-items:flex-start}
+.device{flex:1 1 330px; max-width:390px; min-width:300px}
+.device > figcaption{margin:0 0 12px; display:flex; align-items:baseline; gap:9px; font-size:13px; letter-spacing:.1em; color:#d9cdbd}
+.device > figcaption b{font:600 12px/1 var(--roman); letter-spacing:.2em; color:var(--gilt)}
+.device > figcaption span{font-size:11.5px; letter-spacing:.04em; color:#8e8299}
+.screen{position:relative; width:100%; aspect-ratio:390/844; border-radius:30px; overflow:hidden;
+  --rail-h:70px;
+  background:var(--paper); color:var(--ink); isolation:isolate;
+  box-shadow:0 0 0 1px rgba(227,193,141,.34), 0 0 0 7px #0a0c16, 0 0 0 8px #332c3f, 0 26px 60px rgba(0,0,0,.55)}
+.scroller{position:absolute; inset:0; overflow-y:auto; overflow-x:hidden; padding-bottom:calc(var(--rail-h) + 22px);
+  scrollbar-width:none}
+.scroller::-webkit-scrollbar{display:none}
+
+/* =========================================================
+   一、书脊架 SHELF RAIL —— 唯一导航层
+   三卷竖立在架上，当前那本被抽出、烫金。凸起元素会随激活卷移动，
+   而不是像常见 App 那样死钉在正中。
+   ========================================================= */
+.rail{
+  position:absolute; inset:auto 0 0; z-index:60; height:var(--rail-h);
+  display:grid; grid-template-columns:46px 1fr 46px; align-items:stretch;
+  background:linear-gradient(180deg, rgba(21,23,41,.9) 0%, rgba(13,15,29,.98) 62%);
+  backdrop-filter:blur(16px) saturate(120%);
+  border-top:1px solid rgba(227,193,141,.2);
+  box-shadow:0 -14px 34px rgba(6,7,15,.42);
+}
+.rail::before{content:''; position:absolute; inset:0 0 auto; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(227,193,141,.5) 22%,rgba(243,223,186,.72) 50%,rgba(227,193,141,.5) 78%,transparent)}
+
+/* 两端：典藏 / 设置 —— 另一层级，细线分隔、无文字 */
+.rail-end{position:relative; display:grid; place-items:center; color:rgba(222,219,230,.52);
+  text-decoration:none; transition:color .22s ease}
+.rail-end svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rail-end:hover,.rail-end[aria-current]{color:var(--gilt)}
+.rail-end[aria-current]::after{content:''; position:absolute; bottom:11px; width:4px; height:4px; transform:rotate(45deg); background:var(--gilt)}
+.rail-end:first-child::before,.rail-end:last-child::before{content:''; position:absolute; top:14px; bottom:14px; width:1px;
+  background:linear-gradient(180deg,transparent,rgba(227,193,141,.24),transparent)}
+.rail-end:first-child::before{right:0} .rail-end:last-child::before{left:0}
+
+/* 中间：三卷 立于书脊架 */
+.rail-vols{
+  --pad-b:8px; --label-h:16px; --gap:5px;
+  position:relative; height:var(--rail-h);
+  display:flex; align-items:flex-end; justify-content:center;
+  gap:6px; padding-bottom:var(--pad-b);
+}
+/* 托板线：三卷都站在这条线上，激活卷被抽离它 */
+.rail-vols::after{content:''; position:absolute; left:10%; right:10%;
+  bottom:calc(var(--pad-b) + var(--label-h) + var(--gap)); height:1px;
+  background:linear-gradient(90deg,transparent,rgba(227,193,141,.34) 18%,rgba(243,223,186,.5) 50%,rgba(227,193,141,.34) 82%,transparent)}
+
+.vol{
+  position:relative; width:58px; height:100%;
+  display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:var(--gap);
+  background:none; border:0; padding:0; cursor:pointer;
+  color:rgba(222,219,230,.5); font-family:inherit;
+  transition:color .26s ease;
+}
+/* 书脊本体 */
+.vol .seal{
+  position:relative; width:30px; height:36px; border-radius:3px 3px 2px 2px;
+  display:grid; place-items:center; padding-bottom:1px;
+  font:12px/1 var(--roman); letter-spacing:.02em;
+  color:rgba(227,193,141,.68);
+  background:linear-gradient(180deg,#2b2842,#1b1830 62%,#221e36);
+  border:1px solid rgba(227,193,141,.26);
+  box-shadow:inset 0 1px 0 rgba(255,240,210,.1), 0 3px 8px rgba(0,0,0,.4);
+  transition:height .38s cubic-bezier(.22,.8,.28,1), transform .38s cubic-bezier(.22,.8,.28,1),
+             background .3s ease, color .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+/* 书脊上下的烫金横带 —— 一眼认出是「书」 */
+.vol .seal::before,.vol .seal::after{content:''; position:absolute; left:4px; right:4px; height:1px;
+  background:rgba(227,193,141,.42); transition:background .3s ease}
+.vol .seal::before{top:8px} .vol .seal::after{bottom:8px}
+
+.vol .lbl{height:var(--label-h); line-height:var(--label-h); font-size:11px; letter-spacing:.12em;
+  transition:letter-spacing .34s ease, color .3s ease}
+.vol:hover{color:rgba(243,223,186,.9)}
+
+/* 激活：这本书被抽出一截，通体烫金，凸出架面 */
+.vol[aria-current]{color:var(--gilt-pale)}
+.vol[aria-current] .seal{
+  height:46px; transform:translateY(-5px);
+  color:#231d33; border-color:transparent;
+  background:linear-gradient(168deg,#f7e7c8 0%,#e8c894 34%,#d3ac6e 66%,#b68a52 100%);
+  box-shadow:0 0 0 1px rgba(255,246,220,.55) inset, 0 10px 22px rgba(0,0,0,.5),
+             0 0 22px rgba(227,193,141,.34);
+}
+.vol[aria-current] .seal::before,.vol[aria-current] .seal::after{background:rgba(60,42,24,.36)}
+.vol[aria-current] .seal::before{top:7px} .vol[aria-current] .seal::after{bottom:7px}
+.vol[aria-current] .lbl{letter-spacing:.2em; font-weight:600}
+/* 抽出后书底投在架上的影子 */
+.vol[aria-current]::after{content:''; position:absolute; z-index:-1;
+  bottom:calc(var(--pad-b) + var(--label-h) + var(--gap)); width:32px; height:4px; border-radius:50%;
+  background:radial-gradient(ellipse,rgba(0,0,0,.6),transparent 72%); filter:blur(1.5px)}
+
+/* =========================================================
+   二、卷首 + 卷签行 VOLUME FRONTISPIECE & TABS
+   ========================================================= */
+.front{position:relative; padding:26px 20px 0; background:
+  radial-gradient(520px 240px at 92% -30%, color-mix(in srgb,var(--accent) 14%, transparent), transparent 70%),
+  linear-gradient(178deg,#fbf6ec,#f4ecdf)}
+.front .kicker{font:10px/1 var(--roman); letter-spacing:.32em; color:var(--muted-soft)}
+.front .row{display:flex; align-items:center; gap:11px; margin-top:11px}
+.front .bigseal{width:38px; height:38px; flex:none; border-radius:9px; display:grid; place-items:center;
+  font:15px/1 var(--roman); color:#fff8ea;
+  background:linear-gradient(152deg,var(--accent),color-mix(in srgb,var(--accent) 62%, #c9915c));
+  box-shadow:0 8px 18px color-mix(in srgb,var(--accent) 30%, transparent), inset 0 1px 0 rgba(255,246,220,.4)}
+.front h2{margin:0; font:600 21px/1.25 var(--book); letter-spacing:.1em; color:var(--ink-strong)}
+.front .sub{margin:8px 0 0; font-size:12.5px; letter-spacing:.05em; color:var(--muted)}
+
+.vtabs{position:sticky; top:0; z-index:30; display:flex; align-items:center; gap:2px;
+  margin-top:16px; padding:0 12px; height:45px; overflow-x:auto; scrollbar-width:none;
+  background:linear-gradient(180deg,#f7f1e4 72%,rgba(247,241,228,.86));
+  border-bottom:1px solid var(--hairline);
+  box-shadow:0 6px 14px -12px rgba(70,54,36,.6)}
+.vtabs::-webkit-scrollbar{display:none}
+.vtabs .volno{flex:none; margin-right:8px; font:11px/1 var(--roman); letter-spacing:.14em; color:var(--gilt-deep);
+  padding:4px 7px; border:1px solid rgba(182,138,82,.4); border-radius:4px}
+.vtabs button{position:relative; flex:none; height:45px; padding:0 12px; border:0; background:none;
+  font-family:inherit; font-size:13px; letter-spacing:.07em; color:var(--muted); cursor:pointer;
+  transition:color .2s ease}
+.vtabs button[aria-current]{color:var(--accent); font-weight:600}
+.vtabs .marker{position:absolute; bottom:0; height:2px; border-radius:2px;
+  background:linear-gradient(90deg,var(--gilt-deep),var(--gilt),var(--gilt-pale));
+  transition:transform .3s cubic-bezier(.22,.8,.28,1), width .3s cubic-bezier(.22,.8,.28,1)}
+
+/* ---------- 页面内常见积木 ---------- */
+.pad{padding:16px 16px 0}
+.card{background:linear-gradient(158deg,#fffdf7,#f7efdf); border:1px solid rgba(196,170,128,.6);
+  border-radius:18px; box-shadow:0 1px 0 #fff inset, 0 12px 26px rgba(70,54,36,.09)}
+.ghost{background:rgba(255,250,240,.7); border:1px solid var(--hairline-soft); border-radius:16px}
+.btn{display:flex; align-items:center; justify-content:center; gap:8px; width:100%; height:46px; border:0;
+  border-radius:14px; font-family:inherit; font-size:14.5px; font-weight:600; letter-spacing:.1em; color:#fff8ea;
+  background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 58%,#c9915c));
+  box-shadow:0 12px 24px color-mix(in srgb,var(--accent) 28%, transparent), inset 0 1px 0 rgba(255,246,220,.36)}
+.mini{font-size:11px; letter-spacing:.16em; color:var(--muted-soft)}
+.hr{height:1px; background:var(--hairline-soft); margin:14px 0}
+
+/* 首页 */
+.hero{position:relative; padding:24px 20px 30px; overflow:hidden; color:#fff1d9;
+  background:linear-gradient(150deg,#15182f 10%,#242340 62%,#38294a)}
+.hero::before{content:''; position:absolute; inset:0; opacity:.75;
+  background-image:radial-gradient(circle at 22px 13px,#fae5c6 .7px,transparent 1.1px),
+    radial-gradient(circle at 37px 52px,#bdbadf .7px,transparent 1px),
+    radial-gradient(circle at 96px 18px,#f6ce9c .8px,transparent 1.2px);
+  background-size:73px 117px,127px 81px,163px 121px}
+.hero .sig{display:flex; align-items:center; gap:9px; font:13px/1 var(--book); letter-spacing:.2em; position:relative}
+.hero .sig small{font:9px/1 var(--roman); letter-spacing:.26em; color:#a99bc0}
+.hero h1{position:relative; margin:26px 0 0; font:600 33px/1.2 var(--book); letter-spacing:.14em}
+.hero p{position:relative; margin:9px 0 0; font-size:13px; letter-spacing:.1em; color:#c9bcd6}
+.hero .moon{position:absolute; right:20px; top:44px; width:66px; height:66px; border-radius:50%;
+  background:radial-gradient(circle at 34% 30%,#fff6e2,#f0d9a8 58%,#c9a86f);
+  box-shadow:0 0 44px rgba(240,217,168,.42)}
+.book{margin-top:-18px; position:relative; padding:0 16px}
+.daily{display:flex; align-items:center; gap:13px; width:100%; padding:14px 16px; text-align:left;
+  border:1px solid rgba(196,170,128,.6); border-radius:18px; background:linear-gradient(158deg,#fffdf7,#f8f0e1);
+  box-shadow:0 4px 0 rgba(176,158,133,.16), 0 14px 28px rgba(96,67,44,.1); font-family:inherit}
+.daily .ico{width:40px;height:40px;flex:none;border-radius:50%; display:grid;place-items:center;
+  background:linear-gradient(145deg,#f7e6c8,#e3c18d); color:#6b4c2a}
+.daily strong{display:block; font:600 16px/1.35 var(--book); letter-spacing:.06em; color:var(--ink-strong)}
+.daily small{display:block; margin-top:3px; font-size:12px; color:var(--muted)}
+.daily .arrow{margin-left:auto; color:#a4503a}
+.sec-h{display:flex; align-items:center; gap:14px; margin:22px 4px 12px; font:600 15px/1.4 var(--book); letter-spacing:.1em; color:var(--ink-strong)}
+.sec-h i{flex:1; height:1px; background:#d8c6aa; position:relative}
+.sec-h i::before{content:''; position:absolute; left:0; top:-2px; width:5px; height:5px; background:#ad8e5a; transform:rotate(45deg)}
+.sec-h small{font:11px var(--book); color:#796247; letter-spacing:.1em}
+.volcard{display:flex; align-items:center; gap:12px; width:100%; padding:12px; margin-bottom:10px; text-align:left;
+  border:1px solid rgba(196,170,128,.5); border-radius:17px; background:linear-gradient(160deg,#fffdf7,#f8f1e4);
+  box-shadow:0 10px 24px rgba(70,54,36,.07); font-family:inherit; text-decoration:none; color:inherit;
+  transition:transform .2s ease, box-shadow .2s ease}
+.volcard:active{transform:scale(.985)}
+.volcard .thumb{width:52px;height:52px;flex:none;border-radius:13px; display:grid;place-items:center;
+  background:color-mix(in srgb,var(--accent) 10%, #fffaf0); border:1px solid color-mix(in srgb,var(--accent) 24%, transparent);
+  color:var(--accent)}
+.volcard .thumb svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.volcard .t small{display:block; font:10px/1 var(--roman); letter-spacing:.2em; color:var(--accent)}
+.volcard .t strong{display:block; margin-top:5px; font:600 17px/1.3 var(--book); letter-spacing:.06em; color:var(--ink-strong)}
+.volcard .t span{display:block; margin-top:4px; font-size:12px; color:var(--muted)}
+.volcard .go{margin-left:auto; color:var(--accent); opacity:.75}
+
+/* 塔罗页内容示意 */
+.qbox{padding:14px; display:flex; align-items:center; gap:10px}
+.qbox .ph{flex:1; font-size:13.5px; color:var(--muted-soft); letter-spacing:.04em}
+.chips{display:flex; gap:7px; padding:11px 16px 0; flex-wrap:wrap}
+.chip{padding:6px 12px; border-radius:30px; border:1px solid var(--hairline); background:rgba(255,250,240,.8);
+  font-size:12px; letter-spacing:.06em; color:var(--muted)}
+.chip[data-on]{border-color:color-mix(in srgb,var(--accent) 45%,transparent); color:var(--accent);
+  background:color-mix(in srgb,var(--accent) 8%,#fffaf0); font-weight:600}
+.spread{display:flex; gap:8px; padding:12px 16px 0}
+.spread .slot{flex:1; aspect-ratio:2/3.3; border-radius:9px; border:1px dashed color-mix(in srgb,var(--accent) 34%,transparent);
+  background:color-mix(in srgb,var(--accent) 5%,#fffaf0); display:grid; place-items:center;
+  font:11px/1.5 var(--roman); letter-spacing:.1em; color:color-mix(in srgb,var(--accent) 60%,#8a7c6d); text-align:center}
+
+/* 翻卷浮层 */
+.fanveil{position:absolute; inset:0; z-index:80; display:none; align-items:flex-end; justify-content:center;
+  background:rgba(11,13,24,.7); backdrop-filter:blur(9px)}
+.fanveil[data-open]{display:flex}
+.fanveil .inner{width:100%; padding:0 0 96px; text-align:center}
+.fanveil .hint{font:10px/1 var(--roman); letter-spacing:.34em; color:rgba(243,223,186,.6); margin-bottom:22px}
+.fan{position:relative; height:196px; display:flex; align-items:flex-end; justify-content:center; gap:0}
+.spine{position:relative; width:86px; height:158px; margin:0 -12px; border-radius:12px; cursor:pointer;
+  border:1px solid rgba(227,193,141,.42); color:#f4e7cd; font-family:inherit;
+  background:linear-gradient(168deg,#2a2740,#1a1730 58%,#241f38);
+  box-shadow:0 18px 36px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,240,210,.16);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:9px;
+  transition:transform .42s cubic-bezier(.22,.8,.28,1), box-shadow .3s ease, border-color .3s ease}
+.spine:nth-child(1){transform:rotate(-13deg) translateY(16px)}
+.spine:nth-child(2){transform:translateY(-8px); z-index:2}
+.spine:nth-child(3){transform:rotate(13deg) translateY(16px)}
+.spine:hover{border-color:var(--gilt); box-shadow:0 22px 44px rgba(0,0,0,.55), 0 0 0 1px rgba(227,193,141,.4)}
+.spine:nth-child(1):hover{transform:rotate(-17deg) translateY(4px)}
+.spine:nth-child(2):hover{transform:translateY(-18px)}
+.spine:nth-child(3):hover{transform:rotate(17deg) translateY(4px)}
+.spine .rn{font:11px/1 var(--roman); letter-spacing:.2em; color:var(--gilt)}
+.spine svg{width:30px;height:30px;fill:none;stroke:var(--gilt-pale);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.spine .nm{font:13px/1 var(--book); letter-spacing:.16em}
+.spine .ac{position:absolute; inset:auto 0 0; height:3px; border-radius:0 0 12px 12px; background:var(--accent)}
+.spine[data-on]{border-color:var(--gilt-pale); box-shadow:0 22px 46px rgba(0,0,0,.6), 0 0 26px rgba(227,193,141,.32)}
+.fanveil .close{margin-top:26px; border:1px solid rgba(227,193,141,.3); background:none; color:#cbbaa2;
+  font-family:inherit; font-size:12px; letter-spacing:.16em; padding:9px 22px; border-radius:30px; cursor:pointer}
+.fanveil .title{font:600 15px/1.4 var(--book); letter-spacing:.2em; color:var(--gilt-pale); margin-bottom:6px}
+
+/* 浮层触发按钮（演示用） */
+.fanbtn{position:absolute; z-index:70; right:14px; bottom:calc(var(--rail-h) + 18px); width:44px; height:44px;
+  border-radius:50%; border:1px solid rgba(227,193,141,.42); background:rgba(21,23,41,.86); color:var(--gilt);
+  display:grid; place-items:center; cursor:pointer; backdrop-filter:blur(8px);
+  box-shadow:0 10px 24px rgba(0,0,0,.4); font:13px/1 var(--roman)}
+.fanbtn:active{transform:scale(.94)}
+
+/* ---------- 说明块 ---------- */
+.notes{display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(268px,1fr)); margin-top:26px}
+.note{border:1px solid rgba(227,193,141,.18); border-radius:16px; padding:16px 18px; background:rgba(28,26,44,.5)}
+.note h3{margin:0 0 9px; font:600 13.5px/1.4 var(--book); letter-spacing:.1em; color:var(--gilt-pale)}
+.note p{margin:0; font-size:12.5px; line-height:1.85; color:#a89cae}
+.note b{color:#e6d8c2; font-weight:600}
+.note code{font:11.5px/1 ui-monospace,Menlo,monospace; color:#d9bd8c; background:rgba(227,193,141,.1); padding:2px 5px; border-radius:4px}
+.note .bad{color:#e29b8e} .note .good{color:#9fc9a6}
+
+.specwrap{width:100%; overflow-x:auto; scrollbar-width:thin; margin-top:18px;
+  border:1px solid rgba(227,193,141,.12); border-radius:12px}
+table.spec{width:100%; min-width:520px; border-collapse:collapse; font-size:12.5px}
+table.spec th,table.spec td{padding:10px 12px; text-align:left; border-bottom:1px solid rgba(227,193,141,.14); vertical-align:top}
+table.spec th{font-weight:600; font-size:11px; letter-spacing:.16em; color:#9c8f7d; text-transform:uppercase}
+table.spec td:first-child{color:#e6d8c2; white-space:nowrap}
+table.spec td{color:#a89cae; line-height:1.7}
+table.spec code{font:11.5px/1 ui-monospace,Menlo,monospace; color:#d9bd8c}
+
+.legend{display:flex; gap:22px; flex-wrap:wrap; margin-top:16px; font-size:12px; color:#a89cae}
+.legend span{display:flex; align-items:center; gap:8px}
+.legend i{width:14px;height:14px;border-radius:4px;display:block}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header class="masthead">
+    <div>
+      <h1>星象典藏 · 导航重构 <em>v2</em></h1>
+      <p>一轨到底 · 三卷归位 ｜ 解决「底栏跳顶 + 双层导航打架」</p>
+    </div>
+    <div class="stamp">DESIGN&nbsp;SHEET &nbsp;·&nbsp; 2026.12.20</div>
+  </header>
+
+  <!-- ============ 核心问题 ============ -->
+  <section class="chapter">
+    <h2><i>00</i>为什么现在觉得别扭</h2>
+    <p class="lede">不是审美问题，是<b style="color:#e6d8c2">两层导航互相抢位置</b>：全局那条 5 项栏在首页贴底、一进术数就跳到顶部；同时塔罗/六爻/星盘各自又有一条 5 项底栏。于是屏幕上同时存在两个「切换」入口，而且其中一个会瞬移。下面的三屏都可以直接点底部书脊架试。</p>
+    <div class="notes">
+      <div class="note"><h3>病根一 · 同一元素换位置</h3><p>全局栏 <code>data-page="home"</code> 时 <code>position:fixed; bottom:0</code>，进卷后改 <code>sticky; top:0</code>。同一根栏在眼前从底部弹到顶部，视觉上像页面被翻过来了。</p></div>
+      <div class="note"><h3>病根二 · 两层导航同级</h3><p>全局栏（首页/塔罗/六爻/星盘/设置）和术数内栏（卷首/抽牌/解读/牌库/我的）都是 5 项、都有图标、都带凸起中心键 —— 用户分不清哪条管「换术数」、哪条管「换页」。</p></div>
+      <div class="note"><h3>病根三 · 三卷各穿一件旧衣服</h3><p>塔罗还留着 <code>#f0568f</code>/<code>#7c3aed</code> 的粉紫渐变，六爻是紫到米的大渐变，星盘是 <code>#c026d3</code> 洋红。三套配色和三套圆角，没有「同一个典藏」的连续感。</p></div>
+    </div>
+  </section>
+
+  <!-- ============ 三屏 ============ -->
+  <section class="chapter">
+    <h2><i>01</i>三屏 · 可交互</h2>
+    <p class="lede">底部<b style="color:#e6d8c2">书脊架</b>是唯一导航层：在首页、三卷内、设置页都长在同一个位置、同一个高度，永不移动。三卷竖立其上，当前那本被抽出一截、通体烫金 —— 凸起元素随激活卷移动，而不是死钉在正中。术数内部的切换降级为内容层的「卷签行」，贴在卷首下面，它是文字级索引，不是导航栏，所以不和底轨争。</p>
+
+    <div class="stage">
+
+      <!-- ================= 屏 1：首页 ================= -->
+      <figure class="device">
+        <figcaption><b>01</b> 典藏首页 <span>底轨 · 三卷皆静默</span></figcaption>
+        <div class="screen" data-screen>
+          <div class="scroller">
+            <div class="hero">
+              <div class="sig">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e3c18d" stroke-width="1.1"><circle cx="12" cy="12" r="11"/><path d="M13.7 4A8 8 0 1 0 20 14A8 8 0 0 1 13.7 4" fill="#e3c18d" stroke="none"/></svg>
+                <span>青棠手记</span><small>DIVINATION / ATLAS</small>
+              </div>
+              <h1>星象典藏</h1>
+              <p>此刻，你想问些什么？</p>
+              <div class="moon"></div>
+            </div>
+            <div class="book">
+              <div class="daily" style="margin-top:-16px">
+                <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="m12 8 1.3 3 3 1.2-3 1.2-1.3 3-1.3-3-3-1.2 3-1.2z"/></svg></span>
+                <span><strong>今日一牌</strong><small>翻开今天的塔罗指引</small></span>
+                <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16M13 5l7 7-7 7"/></svg>
+              </div>
+              <div class="sec-h">选择一门术数<i></i><small>三 卷</small></div>
+
+              <a class="volcard" style="--accent:#8e3c34">
+                <span class="thumb"><svg viewBox="0 0 24 24"><g transform="rotate(12 12 12)"><rect x="6" y="2" width="13" height="20" rx="2.4"/><path d="m12.5 7 1.5 4 3 1-3 1-1.5 4-1.5-4-3-1 3-1z"/></g><path d="M4 4 1 5l3 16 3-1"/></svg></span>
+                <span class="t"><small>Ⅰ / TAROT</small><strong>塔罗抽牌</strong><span>按牌位读懂问题的不同侧面</span></span>
+                <svg class="go" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg>
+              </a>
+              <a class="volcard" style="--accent:#2e5b50">
+                <span class="thumb"><svg viewBox="0 0 24 24" stroke-width="2.1"><path d="M2 3h20M2 6.6h20M2 10.2h8M14 10.2h8M2 13.8h20M2 17.4h8M14 17.4h8M2 21h20"/></svg></span>
+                <span class="t"><small>Ⅱ / LIU YAO</small><strong>六爻预测</strong><span>摇三枚铜钱，查看纳甲卦盘</span></span>
+                <svg class="go" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg>
+              </a>
+              <a class="volcard" style="--accent:#4b5b86">
+                <span class="thumb"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="13" ry="4.5" transform="rotate(-32 12 12)"/><circle cx="12" cy="12" r="1.7"/></svg></span>
+                <span class="t"><small>Ⅲ / QI ZHENG</small><strong>七政四余星盘</strong><span>从出生时地，排出本命星盘</span></span>
+                <svg class="go" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg>
+              </a>
+              <p class="mini" style="text-align:center; margin:18px 0 8px">上次使用 · 六爻预测</p>
+            </div>
+          </div>
+          <!-- 底轨 -->
+          <nav class="rail" aria-label="切换术数">
+            <a class="rail-end" href="#" data-go="home" aria-current="page" aria-label="典藏首页">
+              <svg viewBox="0 0 24 24"><path d="M12 21Q8 17 1 19V5Q7 3 12 7Q17 3 23 5V19Q16 17 12 21ZM12 7V21"/></svg>
+            </a>
+            <div class="rail-vols">
+              <button class="vol" data-vol="tarot"><span class="seal"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="13" height="20" rx="2.4"/><path d="m12.5 7 1.5 4 3 1-3 1-1.5 4-1.5-4-3-1 3-1z"/></svg></span><span class="lbl">塔罗</span></button>
+              <button class="vol" data-vol="liuyao"><span class="seal"><svg viewBox="0 0 24 24" stroke-width="2.1"><path d="M2 3h20M2 6.6h20M2 10.2h8M14 10.2h8M2 13.8h20M2 17.4h8M14 17.4h8M2 21h20"/></svg></span><span class="lbl">六爻</span></button>
+              <button class="vol" data-vol="qizheng"><span class="seal"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="13" ry="4.5" transform="rotate(-32 12 12)"/><circle cx="12" cy="12" r="1.7"/></svg></span><span class="lbl">星盘</span></button>
+            </div>
+            <a class="rail-end" href="#" data-go="settings" aria-label="设置">
+              <svg viewBox="0 0 24 24"><path d="M3 6h5M12 6h9M3 12h12M19 12h2M3 18h7M14 18h7"/><circle cx="10" cy="6" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="12" cy="18" r="2"/></svg>
+            </a>
+          </nav>
+        </div>
+      </figure>
+
+      <!-- ================= 屏 2：卷内（塔罗） ================= -->
+      <figure class="device">
+        <figcaption><b>02</b> 卷内 · 塔罗 <span>底轨 · Ⅰ 点亮 + 卷签行</span></figcaption>
+        <div class="screen" data-screen style="--accent:#8e3c34">
+          <div class="scroller">
+            <div class="front">
+              <div class="kicker">VOL. Ⅰ &nbsp;/&nbsp; TAROT</div>
+              <div class="row">
+                <span class="bigseal">Ⅰ</span>
+                <div><h2>塔罗抽牌</h2></div>
+              </div>
+              <p class="sub">按牌位读懂问题的不同侧面</p>
+              <div class="vtabs">
+                <span class="volno">Ⅰ</span>
+                <button aria-current="page">卷首</button>
+                <button>抽牌</button>
+                <button>解读</button>
+                <button>牌库</button>
+                <button>我的</button>
+                <span class="marker"></span>
+              </div>
+            </div>
+            <div class="pad">
+              <div class="card qbox">
+                <span class="ph">写下你想问的事…</span>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#a29483" stroke-width="1.6"><path d="M12 4v16M4 12h16"/></svg>
+              </div>
+              <div class="chips" style="padding-left:0;padding-right:0">
+                <span class="chip" data-on>综合</span><span class="chip">感情</span><span class="chip">事业</span><span class="chip">财运</span>
+              </div>
+              <div class="hr"></div>
+              <p class="mini" style="letter-spacing:.2em">三 牌 阵 &nbsp;·&nbsp; 过 去 现 在 未 来</p>
+              <div class="spread">
+                <div class="slot">过去</div><div class="slot">现在</div><div class="slot">未来</div>
+              </div>
+              <div style="height:16px"></div>
+              <button class="btn">开 始 抽 牌</button>
+              <p class="mini" style="text-align:center;margin-top:14px">今日已抽 1 次</p>
+            </div>
+          </div>
+          <button class="fanbtn" data-fan aria-label="翻卷">Ⅰ</button>
+          <nav class="rail" aria-label="切换术数">
+            <a class="rail-end" href="#" data-go="home" aria-label="典藏首页">
+              <svg viewBox="0 0 24 24"><path d="M12 21Q8 17 1 19V5Q7 3 12 7Q17 3 23 5V19Q16 17 12 21ZM12 7V21"/></svg>
+            </a>
+            <div class="rail-vols">
+              <button class="vol" data-vol="tarot" aria-current="page"><span class="seal"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="13" height="20" rx="2.4"/><path d="m12.5 7 1.5 4 3 1-3 1-1.5 4-1.5-4-3-1 3-1z"/></svg></span><span class="lbl">塔罗</span></button>
+              <button class="vol" data-vol="liuyao"><span class="seal"><svg viewBox="0 0 24 24" stroke-width="2.1"><path d="M2 3h20M2 6.6h20M2 10.2h8M14 10.2h8M2 13.8h20M2 17.4h8M14 17.4h8M2 21h20"/></svg></span><span class="lbl">六爻</span></button>
+              <button class="vol" data-vol="qizheng"><span class="seal"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="13" ry="4.5" transform="rotate(-32 12 12)"/><circle cx="12" cy="12" r="1.7"/></svg></span><span class="lbl">星盘</span></button>
+            </div>
+            <a class="rail-end" href="#" data-go="settings" aria-label="设置">
+              <svg viewBox="0 0 24 24"><path d="M3 6h5M12 6h9M3 12h12M19 12h2M3 18h7M14 18h7"/><circle cx="10" cy="6" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="12" cy="18" r="2"/></svg>
+            </a>
+          </nav>
+        </div>
+      </figure>
+
+      <!-- ================= 屏 3：翻卷浮层 ================= -->
+      <figure class="device">
+        <figcaption><b>03</b> 翻卷 · 进阶 <span>长按卷号 → 三卷扇形展开</span></figcaption>
+        <div class="screen" data-screen style="--accent:#2e5b50">
+          <div class="scroller">
+            <div class="front">
+              <div class="kicker">VOL. Ⅱ &nbsp;/&nbsp; LIU YAO</div>
+              <div class="row"><span class="bigseal">Ⅱ</span><div><h2>六爻预测</h2></div></div>
+              <p class="sub">一事一卦 · 纳甲断卦</p>
+              <div class="vtabs">
+                <span class="volno">Ⅱ</span>
+                <button aria-current="page">起卦</button><button>卦例</button><button>卦象</button><button>我的</button>
+                <span class="marker"></span>
+              </div>
+            </div>
+            <div class="pad">
+              <div class="ghost" style="padding:13px 15px; display:flex; align-items:center; gap:11px">
+                <span style="width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#2e5b50,#5c8577);color:#fff8ea;font-size:15px">☾</span>
+                <div><div style="font:600 14px/1.4 var(--book); letter-spacing:.06em; color:#2a2a30">乙巳年 冬月 廿一 戌时</div>
+                <div style="margin-top:4px;display:flex;gap:6px;font-size:11.5px;color:#6b6b72"><span>月建 子</span><span>日辰 酉</span><span>空亡 戌亥</span></div></div>
+              </div>
+              <div style="height:12px"></div>
+              <div class="card" style="padding:16px; text-align:center">
+                <p style="margin:0 0 4px; font:600 15px/1.5 var(--book); letter-spacing:.1em; color:#2a2a30">你要求测什么？</p>
+                <p class="mini" style="margin:0 0 14px">心念专一，一事一占</p>
+                <div style="display:flex;gap:7px;flex-wrap:wrap;justify-content:center">
+                  <span class="chip" data-on>事业</span><span class="chip">财运</span><span class="chip">感情</span><span class="chip">健康</span>
+                </div>
+                <div style="height:14px"></div>
+                <button class="btn">摇 卦</button>
+              </div>
+            </div>
+          </div>
+          <button class="fanbtn" data-fan aria-label="翻卷">Ⅱ</button>
+          <nav class="rail" aria-label="切换术数">
+            <a class="rail-end" href="#" data-go="home" aria-label="典藏首页">
+              <svg viewBox="0 0 24 24"><path d="M12 21Q8 17 1 19V5Q7 3 12 7Q17 3 23 5V19Q16 17 12 21ZM12 7V21"/></svg>
+            </a>
+            <div class="rail-vols">
+              <button class="vol" data-vol="tarot"><span class="seal"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="13" height="20" rx="2.4"/><path d="m12.5 7 1.5 4 3 1-3 1-1.5 4-1.5-4-3-1 3-1z"/></svg></span><span class="lbl">塔罗</span></button>
+              <button class="vol" data-vol="liuyao" aria-current="page"><span class="seal"><svg viewBox="0 0 24 24" stroke-width="2.1"><path d="M2 3h20M2 6.6h20M2 10.2h8M14 10.2h8M2 13.8h20M2 17.4h8M14 17.4h8M2 21h20"/></svg></span><span class="lbl">六爻</span></button>
+              <button class="vol" data-vol="qizheng"><span class="seal"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="13" ry="4.5" transform="rotate(-32 12 12)"/><circle cx="12" cy="12" r="1.7"/></svg></span><span class="lbl">星盘</span></button>
+            </div>
+            <a class="rail-end" href="#" data-go="settings" aria-label="设置">
+              <svg viewBox="0 0 24 24"><path d="M3 6h5M12 6h9M3 12h12M19 12h2M3 18h7M14 18h7"/><circle cx="10" cy="6" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="12" cy="18" r="2"/></svg>
+            </a>
+          </nav>
+          <!-- 翻卷浮层 -->
+          <div class="fanveil" data-veil>
+            <div class="inner">
+              <div class="title">翻 卷</div>
+              <div class="hint">三 卷 &nbsp;·&nbsp; 择 一 而 启</div>
+              <div class="fan">
+                <button class="spine" style="--accent:#8e3c34"><span class="rn">Ⅰ</span>
+                  <svg viewBox="0 0 24 24"><rect x="6" y="2" width="13" height="20" rx="2.4"/><path d="m12.5 7 1.5 4 3 1-3 1-1.5 4-1.5-4-3-1 3-1z"/></svg>
+                  <span class="nm">塔罗</span><span class="ac"></span></button>
+                <button class="spine" data-on style="--accent:#2e5b50"><span class="rn">Ⅱ</span>
+                  <svg viewBox="0 0 24 24" stroke-width="2.1"><path d="M2 3h20M2 6.6h20M2 10.2h8M14 10.2h8M2 13.8h20M2 17.4h8M14 17.4h8M2 21h20"/></svg>
+                  <span class="nm">六爻</span><span class="ac"></span></button>
+                <button class="spine" style="--accent:#4b5b86"><span class="rn">Ⅲ</span>
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="13" ry="4.5" transform="rotate(-32 12 12)"/><circle cx="12" cy="12" r="1.7"/></svg>
+                  <span class="nm">星盘</span><span class="ac"></span></button>
+              </div>
+              <button class="close" data-close>收 起</button>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+    </div>
+  </section>
+
+  <!-- ============ 规格 ============ -->
+  <section class="chapter">
+    <h2><i>02</i>规格与落地</h2>
+    <p class="lede">尺寸以 390 宽为基准；动效只碰 <code>height</code> / <code>transform</code> / <code>letter-spacing</code> / <code>box-shadow</code>，且都发生在 70px 高的底轨内部，不触发正文重排。</p>
+
+    <div class="specwrap"><table class="spec">
+      <thead><tr><th>对象</th><th>规格</th></tr></thead>
+      <tbody>
+        <tr><td>底轨高度</td><td><code>70px</code> + <code>env(safe-area-inset-bottom)</code>；三卷区与底轨同高，端键 46px 宽。内容区底部留白统一 <code>calc(70px + safe-area + 22px)</code></td></tr>
+        <tr><td>底轨材质</td><td><code>linear-gradient(180deg, rgba(21,23,41,.90), rgba(13,15,29,.98))</code> + <code>backdrop-filter: blur(16px) saturate(120%)</code>；上沿 1px <code>rgba(227,193,141,.20)</code>，中央有一道 0→50%→0 的亮线</td></tr>
+        <tr><td>书脊</td><td>30×36px，圆角 <code>3px 3px 2px 2px</code>，底色 <code>linear-gradient(180deg,#2b2842,#1b1830 62%,#221e36)</code>；上下各一道 <code>left/right:4px</code> 的 1px 烫金横带（<code>rgba(227,193,141,.42)</code>），让它读起来是「书」而不是「按钮」</td></tr>
+        <tr><td>书脊 · 激活</td><td>高 36→46px，<code>translateY(-5px)</code> 抽出架面；填充 <code>#f7e7c8→#e8c894→#d3ac6e→#b68a52</code>，书脊字转 <code>#231d33</code>，横带转深褐 <code>rgba(60,42,24,.36)</code>；外发光 <code>0 0 22px rgba(227,193,141,.34)</code>，架面投下椭圆影</td></tr>
+        <tr><td>托板线</td><td><code>left/right:10%</code>，1px，<code>linear-gradient(90deg,transparent,rgba(227,193,141,.34) 18%,rgba(243,223,186,.5) 50%,…)</code>；位于 <code>bottom: 8 + 16 + 5 = 29px</code>，正好卡在书脊底沿与标签之间</td></tr>
+        <tr><td>书脊 · 静默</td><td>30×36px，标签 11px / 字距 .12em / <code>rgba(222,219,230,.50)</code>；三卷中心间距 64px（58px 宽 + 6px 槽）</td></tr>
+        <tr><td>端键</td><td>左右各 46px 宽，21px 线描符号，<code>rgba(222,219,230,.52)</code>；与三卷之间各一道 1px 竖向渐隐分隔线。首页态左端点亮，进卷后交棒给卷</td></tr>
+        <tr><td>切换动效</td><td>旧卷 <code>height 46→36 / translateY(-5px)→0</code> 归位、新卷反向抽出，380ms <code>cubic-bezier(.22,.8,.28,1)</code>；标签字距 340ms 同步收放。两本书一进一出，像在架上换了一本</td></tr>
+        <tr><td>卷首</td><td>上下 padding 26/0，底部接卷签行；卷号印章 38px、圆角 9px、底色 = 术数主色渐变；标题 21px 宋体 600 / 字距 .1em；副题 12.5px <code>#7d6f60</code></td></tr>
+        <tr><td>卷签行</td><td><code>position:sticky; top:0</code>，高 45px，横滑；文字 13px / 字距 .07em，静默 <code>#7d6f60</code>，激活 = 术数主色 + 600；下划线 2px 金色渐变，<code>transform</code> 300ms 滑动；左侧 11px 卷号小签</td></tr>
+        <tr><td>翻卷浮层</td><td>遮罩 <code>rgba(11,13,24,.70)</code> + blur 9px；三张书脊 86×158，圆角 12px，<code>-13°/0°/+13°</code> 展开，互相压 <code>-12px</code>；底部一条 3px 术数色带；点击 420ms 归位</td></tr>
+        <tr><td>三卷主色</td><td>塔罗 <code>#8e3c34</code> · 六爻 <code>#2e5b50</code> · 星盘 <code>#4b5b86</code>。只用于卷号印章、主按钮、激活态；其余一律纸白 + 香槟金</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="legend">
+      <span><i style="background:#8e3c34"></i>塔罗 · 酒红</span>
+      <span><i style="background:#2e5b50"></i>六爻 · 松青</span>
+      <span><i style="background:#4b5b86"></i>星盘 · 蓝银</span>
+      <span><i style="background:linear-gradient(90deg,#e3c18d,#b68a52)"></i>香槟金 · 通用</span>
+      <span><i style="background:#f8f2e6"></i>暖纸白 · 底</span>
+    </div>
+  </section>
+
+  <!-- ============ 改动清单 ============ -->
+  <section class="chapter">
+    <h2><i>03</i>要改的地方（待你点头再动）</h2>
+    <div class="notes">
+      <div class="note"><h3>① 拆掉跳顶逻辑</h3><p><code>client/src/shell/atlas.css</code> 里 <code>.atlas:is([data-page="home"],[data-page="settings"]) .atlas-navigation</code> 这条「首页贴底」覆盖整段删掉，<code>.atlas-navigation</code> 本身改成固定底部，五页同一位置。同时把 <code>.atlas-home</code> 的 <code>padding-bottom</code> 统一成 <code>calc(70px + safe-area + 22px)</code>。</p></div>
+      <div class="note"><h3>② 全局栏换成书脊架</h3><p><code>client/src/App.tsx</code> 的 <code>Navigation</code> 组件重写：三卷做成书脊（CSS 即可，无需素材），端头两枚细线分隔的符号键。<code>Mark</code> 图标沿用 <code>shell/AtlasArt.tsx</code>，不新增图片。</p></div>
+      <div class="note"><h3>③ 术数内栏降级为卷签行</h3><p>删掉 <code>tarot/App.tsx</code>、<code>liuyao/App.tsx</code>、<code>qizheng/App.tsx</code> 里各自的 <code>fixed bottom</code> 导航（含三处凸起中心键），替换成同一个 <code>&lt;VolumeTabs&gt;</code> 组件放在卷首下方。三处底栏删掉后，内容区 <code>pb-32</code> 可收到 <code>pb-24</code>。</p></div>
+      <div class="note"><h3>④ 统一卷首模板</h3><p>新增 <code>shell/VolumeFront.tsx</code>：卷号印章 + 宋体标题 + 一句副题 + 卷签行。三个术数各自原来的大标题块（六爻那块 <code>text-[34px]</code> 的 hero 最高）都收进这个模板，卷首总高压到 ~140px。</p></div>
+      <div class="note"><h3>⑤ 清掉旧配色残留</h3><p><code>atlas-domains.css</code> 已有一层统一皮肤，但 JSX 里还散着 <code>#f0568f</code>/<code>#7c3aed</code>/<code>#c026d3</code>/<code>#a78bfa</code> 等 90 余处硬编码。逐处映射到 <code>var(--accent)</code> 或 <code>var(--gilt)</code>，塔罗的粉紫渐变头像、六爻的紫米大背景一并换掉。</p></div>
+      <div class="note"><h3>⑥ 翻卷浮层（可选）</h3><p>新增 <code>shell/VolumeFan.tsx</code>，长按卷号小签或底轨当前印章 400ms 触发。不做也不影响前五条成立。</p></div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(() => {
+  // 书脊架：三卷互斥选中；未进卷时「典藏」端键点亮
+  document.querySelectorAll('.screen').forEach(screen => {
+    const vols = [...screen.querySelectorAll('.vol')];
+    if (!vols.length) return;
+
+    const sync = () => {
+      const active = vols.findIndex(v => v.hasAttribute('aria-current'));
+      screen.querySelectorAll('.rail-end').forEach(a => {
+        if (a.dataset.go === 'home') a.toggleAttribute('aria-current', active < 0);
+      });
+    };
+
+    vols.forEach(v => v.addEventListener('click', () => {
+      vols.forEach(o => o.removeAttribute('aria-current'));
+      v.setAttribute('aria-current', 'page');
+      sync();
+    }));
+
+    sync();
+  });
+
+  // 卷签行下划线跟随
+  document.querySelectorAll('.vtabs').forEach(tabs => {
+    const marker = tabs.querySelector('.marker');
+    const btns = [...tabs.querySelectorAll('button')];
+    const move = (b, animate = true) => {
+      if (!animate) marker.style.transition = 'none';
+      marker.style.width = b.offsetWidth - 20 + 'px';
+      marker.style.transform = `translateX(${b.offsetLeft + 10}px)`;
+      if (!animate) requestAnimationFrame(() => { marker.style.transition = ''; });
+    };
+    btns.forEach(b => b.addEventListener('click', () => {
+      btns.forEach(o => o.removeAttribute('aria-current'));
+      b.setAttribute('aria-current', 'page');
+      move(b);
+    }));
+    const cur = tabs.querySelector('button[aria-current]');
+    if (cur) move(cur, false);
+  });
+
+  // 翻卷浮层
+  document.querySelectorAll('[data-fan]').forEach(btn => {
+    const screen = btn.closest('.screen');
+    const veil = screen.querySelector('[data-veil]');
+    if (!veil) return;
+    btn.addEventListener('click', () => veil.setAttribute('data-open', ''));
+    veil.querySelector('[data-close]').addEventListener('click', () => veil.removeAttribute('data-open'));
+    veil.addEventListener('click', e => { if (e.target === veil) veil.removeAttribute('data-open'); });
+    veil.querySelectorAll('.spine').forEach(sp => sp.addEventListener('click', () => {
+      veil.removeAttribute('data-open');
+      const order = [...veil.querySelectorAll('.spine')];
+      const idx = order.indexOf(sp);
+      const vols = [...screen.querySelectorAll('.vol')];
+      vols.forEach(o => o.removeAttribute('aria-current'));
+      if (vols[idx]) vols[idx].setAttribute('aria-current', 'page');
+      screen.querySelectorAll('.rail-end').forEach(a => {
+        if (a.dataset.go === 'home') a.removeAttribute('aria-current');
+      });
+      order.forEach(o => o.removeAttribute('data-on'));
+      sp.setAttribute('data-on', '');
+    }));
+  });
+})();
+</script>
+</body>
+</html>

@@ -6,6 +6,7 @@ import type { Actions } from "../../../../server/src/actions";
 import { api, type ApiResponse } from "./api";
 import { CLASSICS } from "./classics";
 import { analyzeChart } from "../../../../server/src/domains/liuyao/liuyao";
+import { VolumeTabs } from "../../shell/VolumeTabs";
 
 const FIELDS = actionFields<typeof Actions>();
 type Reading = ApiResponse<typeof api, "listReadings">["readings"][number];
@@ -1264,16 +1265,24 @@ export function App() {
         <div className="absolute left-1/3 top-96 h-20 w-80 rounded-full bg-[#f9c8e0]/40 blur-2xl" />
       </div>
 
-      <main className="relative mx-auto w-full max-w-xl px-3 pb-28 pt-safe">
-        <header className="pb-1.5 pt-2">
+      <VolumeTabs volno="Ⅱ" active={tab} onChange={setTab} maxWidth={576} items={[
+        { key: "home", label: "起卦", icon: <span aria-hidden>☰</span> },
+        { key: "cases", label: "卦例", icon: <span aria-hidden>📖</span> },
+        { key: "hex", label: "卦象", icon: <span aria-hidden>☷</span> },
+        { key: "mine", label: "我的", icon: <span aria-hidden>◉</span> },
+      ]}/>
+      <div className="relative mx-auto w-full max-w-xl px-3 pt-safe">
+        <header className="pb-2 pt-2">
           <div className="flex items-center gap-3 text-[13px] tracking-[0.5em] text-[#4c3485]">
             <span className="h-px w-9 bg-gradient-to-r from-transparent to-[#c9a24b]" />LIUYAO<span className="h-px w-9 bg-gradient-to-r from-[#c9a24b] to-transparent" />
           </div>
-          <h1 className="serif title-gold mt-1 text-[34px] font-black leading-tight">六爻预测</h1>
-          <div className="flex items-center gap-3 text-[13px] tracking-[0.22em] text-[13px] text-[#4c3485]">
+          <h1 className="serif title-gold mt-1 text-[30px] font-black leading-tight">六爻预测</h1>
+          <div className="flex items-center gap-3 text-[13px] tracking-[0.22em] text-[#4c3485]">
             <span className="h-px w-7 bg-[#c9a24b]/70" />一事一卦 · 纳甲断卦<span className="h-px w-7 bg-[#c9a24b]/70" />
           </div>
         </header>
+      </div>
+      <main className="relative mx-auto w-full max-w-xl px-3 pb-16">
 
         {notice && <p role="status" className="fade-up mb-3 rounded-2xl bg-white/90 px-4 py-3 text-sm text-[#a03a5e] shadow">{notice}</p>}
 
@@ -1737,37 +1746,7 @@ export function App() {
         )}
       </main>
 
-      <nav aria-label="主导航" className="fixed inset-x-0 bottom-0 z-20">
-        <div className="relative mx-auto max-w-xl rounded-t-[22px] bg-white/95 pb-safe shadow-[0_-6px_24px_rgba(109,79,196,.22)] backdrop-blur">
-          <div className="grid grid-cols-5 items-stretch px-1 pb-1 pt-1.5">
-            <TabBtn label="起卦" icon="☰" active={tab === "home"} onClick={() => setTab("home")} />
-            <TabBtn label="卦例" icon="📖" active={tab === "cases"} onClick={() => setTab("cases")} />
-            <div className="relative flex flex-col items-center justify-end">
-              <button type="button" aria-label="开始摇卦"
-                onClick={() => { setTab("home"); if (phase === "ask") start(); else if (phase === "result") reset(); }}
-                className="grad absolute left-1/2 top-0 grid h-[60px] w-[60px] -translate-x-1/2 -translate-y-[58%] place-items-center rounded-full p-[4px] shadow-[0_10px_24px_rgba(192,90,158,.55),0_0_0_5px_rgba(255,255,255,.95),0_0_22px_rgba(242,139,180,.65)] active:scale-95">
-                <Coin face="zi" size={48} />
-              </button>
-              <span className="whitespace-nowrap text-[12px] leading-4 text-[#8a76b8]">摇卦</span>
-              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-transparent" />
-            </div>
-            <TabBtn label="卦象" icon="☷" active={tab === "hex"} onClick={() => setTab("hex")} />
-            <TabBtn label="我的" icon="◉" active={tab === "mine"} onClick={() => setTab("mine")} />
-          </div>
-        </div>
-      </nav>
     </div>
-  );
-}
-
-function TabBtn({ label, icon, active, onClick }: { label: string; icon: string; active: boolean; onClick: () => void }) {
-  return (
-    <button type="button" onClick={onClick} aria-current={active ? "page" : undefined}
-      className={`flex min-h-[44px] flex-col items-center justify-end gap-0 py-0.5 text-[12px] ${active ? "font-bold text-[#7c3aed]" : "text-[#8a76b8]"}`}>
-      <span aria-hidden className="text-[19px] leading-5">{icon}</span>
-      <span className="whitespace-nowrap leading-4">{label}</span>
-      <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${active ? "bg-[#e5488d]" : "bg-transparent"}`} />
-    </button>
   );
 }
 

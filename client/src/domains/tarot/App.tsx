@@ -1,4 +1,4 @@
-import { useLayoutEffect, createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useLayoutEffect, createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, type ApiResponse } from "./api";
@@ -9,6 +9,7 @@ ALL_CARDS, MAJORS, SPREADS, STYLES, STYLE_DESC, cardById, cardDetail,
 type SpreadKey, type ReadingStyle, type TarotCard,
 } from "../../../../server/src/domains/tarot/cards";
 import { cardsAt, gsrShuffle, type Drawn } from "../../../../shared/tarot";
+import { VolumeTabs } from "../../shell/VolumeTabs";
 
 const FIELDS = actionFields<typeof Actions>();
 
@@ -80,6 +81,9 @@ const I = {
   ),
   cards: (c: string) => (
     <svg viewBox="0 0 24 24" className={c} fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="7" y="4" width="11" height="16" rx="2" transform="rotate(8 12 12)" /><rect x="4" y="5" width="11" height="16" rx="2" transform="rotate(-8 9 13)" fill="white" /></svg>
+  ),
+  star: (c: string) => (
+    <svg viewBox="0 0 24 24" className={c} fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="6" y="3" width="12" height="18" rx="2" /><path d="M12 8l1.2 2.6 2.8.4-2 2 .5 2.8L12 14.4l-2.5 1.4L10 13l-2-2 2.8-.4z" fill="currentColor" stroke="none" /></svg>
   ),
   book: (c: string) => (
     <svg viewBox="0 0 24 24" className={c} fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2zm0 0v14" /></svg>
@@ -1556,25 +1560,18 @@ export function App() {
   const [current, setCurrent] = useState<Reading | null>(null);
   const [detail, setDetail] = useState<{ card: TarotCard; reversed?: boolean } | null>(null);
 
-  const navBtn = (key: Tab, label: string, icon: (c: string) => ReactNode) => {
-    const active = tab === key;
-    return (
-      <button key={key} type="button" aria-label={label} aria-current={active ? "page" : undefined}
-        onClick={() => setTab(key)}
-        className={`flex flex-col items-center justify-center gap-0.5 py-1.5 text-[11px] font-medium transition ${
-          active ? "text-[#f0568f]" : "text-[#9a7fae]"
-        }`}>
-        {icon("h-6 w-6")}
-        <span className="leading-none">{label}</span>
-      </button>
-    );
-  };
-
   return (
     <DetailCtx.Provider value={(card, reversed) => setDetail({ card, reversed })}>
-    <div className="min-h-screen">
+    <div className="relative z-10 min-h-screen">
       <Sparkles />
-      <main className="relative z-10 mx-auto w-full max-w-[520px] pb-32">
+      <VolumeTabs volno="Ⅰ" active={tab} onChange={setTab} maxWidth={520} items={[
+        { key: "home", label: "首页", icon: I.home("h-[21px] w-[21px]") },
+        { key: "draw", label: "抽牌", icon: I.cards("h-[21px] w-[21px]") },
+        { key: "reading", label: "解读", icon: I.star("h-[21px] w-[21px]") },
+        { key: "library", label: "牌义", icon: I.book("h-[21px] w-[21px]") },
+        { key: "mine", label: "我的", icon: I.user("h-[21px] w-[21px]") },
+      ]}/>
+      <main className="relative mx-auto w-full max-w-[520px] pb-16">
         {tab === "home" && (
           <Home direction={direction} setDirection={setDirection}
             goHistory={() => setTab("mine")}
@@ -1595,30 +1592,6 @@ export function App() {
         )}
       </main>
 
-      {/* 底栏 */}
-      <nav aria-label="主导航" className="fixed inset-x-0 bottom-0 z-20">
-        <div className="mx-auto w-full max-w-[520px] px-3 pb-safe">
-          <div className="relative mb-2 grid grid-cols-5 items-end rounded-[28px] border border-white/80 bg-white/90 px-2 pb-2 pt-2 shadow-[0_12px_36px_rgba(190,130,200,0.3)] backdrop-blur-xl">
-            {navBtn("home", "首页", I.home)}
-            {navBtn("draw", "抽牌", I.cards)}
-            <div className="relative flex flex-col items-center">
-              <button type="button" aria-label="解读" aria-current={tab === "reading" ? "page" : undefined}
-                onClick={() => setTab("reading")}
-                className="grad-btn -mt-9 flex h-[58px] w-[58px] items-center justify-center rounded-full border-4 border-white text-white shadow-xl shadow-pink-300/60 transition active:scale-95">
-                <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.8">
-                  <rect x="6" y="3" width="12" height="18" rx="2" />
-                  <path d="M12 8l1.2 2.6 2.8.4-2 2 .5 2.8L12 14.4l-2.5 1.4L10 13l-2-2 2.8-.4z" fill="currentColor" stroke="none" />
-                </svg>
-              </button>
-              <span className={`mt-1 text-[11px] font-medium leading-none ${tab === "reading" ? "text-[#f0568f]" : "text-[#9a7fae]"}`}>解读</span>
-              <span aria-hidden className="absolute -left-1 top-1 text-[10px] text-[#e9c46a]">✦</span>
-              <span aria-hidden className="absolute -right-1 top-3 text-[10px] text-[#f78fb8]">✦</span>
-            </div>
-            {navBtn("library", "牌义", I.book)}
-            {navBtn("mine", "我的", I.user)}
-          </div>
-        </div>
-      </nav>
       {detail && <CardDetailSheet card={detail.card} reversed={detail.reversed} close={() => setDetail(null)} />}
     </div>
     </DetailCtx.Provider>

@@ -42,11 +42,23 @@ class SectionBoundary extends Component<{ children: ReactNode }, { failed: boole
   }
 }
 
+/** 底部书脊架：三卷立在托板线上，当前那本抽出一截。首页/设置只在两端亮符号。 */
 function Navigation({ page }: { page: Route }) {
+  const onHome = page === 'home';
   return <nav className="atlas-navigation" aria-label="切换术数">
-    {entries.map(({ id, label }) => <a key={id} href={'#' + id} aria-current={page === id ? 'page' : undefined}>
-      <Mark name={id}/><span>{label}</span>
-    </a>)}
+    <a className="rail-end" href="#home" aria-label="典藏首页" aria-current={onHome ? 'page' : undefined}>
+      <Mark name="home" size={21}/>
+    </a>
+    <div className="rail-vols">
+      {sections.map(({ id, label }) => <a key={id} className="vol" href={'#' + id}
+        aria-current={page === id ? 'page' : undefined}>
+        <span className="seal"><Mark name={id} size={16}/></span>
+        <span className="lbl">{label}</span>
+      </a>)}
+    </div>
+    <a className="rail-end" href="#settings" aria-label="设置" aria-current={page === 'settings' ? 'page' : undefined}>
+      <Mark name="settings" size={21}/>
+    </a>
   </nav>;
 }
 

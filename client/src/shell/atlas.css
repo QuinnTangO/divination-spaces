@@ -14,17 +14,142 @@ body { margin: 0; color: var(--ink); background: var(--paper); font-family: "Pin
 .atlas :is(button, a) { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .atlas :is(button, a):not(:disabled) { cursor: pointer; }
 .atlas :is(button, a, input, select, textarea):focus-visible { outline: 2px solid #b95c35; outline-offset: 3px; }
-.atlas-navigation { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: sticky; top: 0; z-index: 30;
-  padding: 0 max(0px, (100% - 680px) / 2); color: #dedbe6; background: var(--night); box-shadow: 0 1px 0 #cfb38366; }
-.atlas-navigation a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-  position: relative; padding: 10px 0 8px; min-height: 57px; text-decoration: none; font-size: 12px; font-weight: 500; }
-.atlas-navigation a[aria-current], .atlas-navigation a:hover { color: var(--gilt); }
-.atlas-navigation a[aria-current]::before { position: absolute; content: ''; inset: 0 28% auto; height: 2px; background: var(--gilt); }
-.atlas-navigation a:focus-visible { outline-offset: -4px; outline-color: var(--gilt); }
-.atlas:is([data-page="home"], [data-page="settings"]) .atlas-navigation {
-  position: fixed; inset: auto 0 0; padding-bottom: env(safe-area-inset-bottom, 0px);
+/* ============================================================
+   底部书脊架 SHELF RAIL —— 全局唯一的导航层
+   首页 / 三卷内 / 设置页，位置与高度完全一致，永不移动。
+   三卷竖立在托板线上，当前那本抽出一截、通体烫金。
+   ============================================================ */
+.atlas-navigation {
+  --rail-h: 70px;
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 60;
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) 46px;
+  align-items: stretch;
+  height: calc(var(--rail-h) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: linear-gradient(180deg, rgba(21, 23, 41, 0.90) 0%, rgba(13, 15, 29, 0.98) 62%);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+  backdrop-filter: blur(16px) saturate(120%);
+  box-shadow: 0 -14px 34px rgba(6, 7, 15, 0.42);
 }
-.atlas-home { min-height: 100svh; background: linear-gradient(140deg, #fcf8f0 18%, #efe7d9); padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px)); }
+.atlas-navigation::before {
+  content: ''; position: absolute; inset: 0 0 auto; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(227,193,141,.50) 22%, rgba(243,223,186,.72) 50%, rgba(227,193,141,.50) 78%, transparent);
+}
+/* 两端：典藏 / 设置 —— 另一层级，细线分隔、无文字 */
+.atlas-navigation .rail-end {
+  position: relative; display: grid; place-items: center;
+  color: rgba(222, 219, 230, 0.52); text-decoration: none;
+  transition: color .22s ease;
+}
+.atlas-navigation .rail-end svg {
+  width: 21px; height: 21px; fill: none; stroke: currentColor;
+  stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+}
+.atlas-navigation .rail-end:hover,
+.atlas-navigation .rail-end[aria-current] { color: var(--gilt); }
+.atlas-navigation .rail-end[aria-current]::after {
+  content: ''; position: absolute; bottom: 11px; width: 4px; height: 4px;
+  transform: rotate(45deg); background: var(--gilt);
+}
+.atlas-navigation .rail-end:first-child::before,
+.atlas-navigation .rail-end:last-child::before {
+  content: ''; position: absolute; top: 14px; bottom: 14px; width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(227,193,141,.24), transparent);
+}
+.atlas-navigation .rail-end:first-child::before { right: 0; }
+.atlas-navigation .rail-end:last-child::before { left: 0; }
+
+/* 三卷 立于书脊架 */
+.rail-vols {
+  --pad-b: 8px; --label-h: 16px; --gap: 5px;
+  position: relative; height: 100%;
+  display: flex; align-items: flex-end; justify-content: center;
+  gap: 6px; padding-bottom: var(--pad-b);
+}
+/* 托板线 */
+.rail-vols::after {
+  content: ''; position: absolute; left: 10%; right: 10%;
+  bottom: calc(var(--pad-b) + var(--label-h) + var(--gap)); height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(227,193,141,.34) 18%, rgba(243,223,186,.50) 50%, rgba(227,193,141,.34) 82%, transparent);
+}
+.rail-vols .vol {
+  position: relative; width: 58px; height: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  gap: var(--gap);
+  background: none; border: 0; padding: 0; cursor: pointer;
+  color: rgba(222, 219, 230, 0.50);
+  font-family: inherit; text-decoration: none;
+  transition: color .26s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+/* 书脊本体 */
+.rail-vols .seal {
+  position: relative; width: 30px; height: 36px;
+  border-radius: 3px 3px 2px 2px;
+  display: grid; place-items: center; padding-bottom: 1px;
+  font: 12px/1 var(--roman); letter-spacing: .02em;
+  color: rgba(227, 193, 141, 0.68);
+  background: linear-gradient(180deg, #2b2842, #1b1830 62%, #221e36);
+  border: 1px solid rgba(227, 193, 141, 0.26);
+  box-shadow: inset 0 1px 0 rgba(255,240,210,.10), 0 3px 8px rgba(0,0,0,.40);
+  transition: height .38s cubic-bezier(.22,.8,.28,1), transform .38s cubic-bezier(.22,.8,.28,1),
+              background .3s ease, color .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+/* 书脊上下的烫金横带 */
+.rail-vols .seal::before,
+.rail-vols .seal::after {
+  content: ''; position: absolute; left: 4px; right: 4px; height: 1px;
+  background: rgba(227, 193, 141, 0.42); transition: background .3s ease;
+}
+.rail-vols .seal::before { top: 8px; }
+.rail-vols .seal::after { bottom: 8px; }
+.rail-vols .seal svg {
+  width: 16px; height: 16px; fill: none; stroke: currentColor;
+  stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round;
+}
+.rail-vols .lbl {
+  height: var(--label-h); line-height: var(--label-h);
+  font-size: 11px; letter-spacing: .12em;
+  transition: letter-spacing .34s ease, color .3s ease;
+}
+.rail-vols .vol:hover { color: rgba(243, 223, 186, 0.90); }
+
+/* 激活：这本书被抽出一截，通体烫金 */
+.rail-vols .vol[aria-current] { color: var(--gilt-pale); }
+.rail-vols .vol[aria-current] .seal {
+  height: 46px; transform: translateY(-5px);
+  color: #231d33; border-color: transparent;
+  background: linear-gradient(168deg, #f7e7c8 0%, #e8c894 34%, #d3ac6e 66%, #b68a52 100%);
+  box-shadow: 0 0 0 1px rgba(255,246,220,.55) inset, 0 10px 22px rgba(0,0,0,.50),
+              0 0 22px rgba(227,193,141,.34);
+}
+.rail-vols .vol[aria-current] .seal::before,
+.rail-vols .vol[aria-current] .seal::after { background: rgba(60, 42, 24, 0.36); }
+.rail-vols .vol[aria-current] .seal::before { top: 7px; }
+.rail-vols .vol[aria-current] .seal::after { bottom: 7px; }
+.rail-vols .vol[aria-current] .seal svg { width: 18px; height: 18px; stroke-width: 1.5; }
+.rail-vols .vol[aria-current] .lbl { letter-spacing: .20em; font-weight: 600; }
+/* 抽出后书底投在架上的影子 */
+.rail-vols .vol[aria-current]::after {
+  content: ''; position: absolute; z-index: -1;
+  bottom: calc(var(--pad-b) + var(--label-h) + var(--gap));
+  width: 32px; height: 4px; border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0,0,0,.60), transparent 72%);
+  filter: blur(1.5px);
+}
+/* 宽屏：三卷间距略开 */
+@media (min-width: 720px) {
+  .rail-vols { gap: 22px; }
+}
+
+/* 所有页面统一底部留白（底轨 70px + 呼吸） */
+.atlas { padding-bottom: 0; }
+.atlas-home { min-height: 100svh; background: linear-gradient(140deg, #fcf8f0 18%, #efe7d9); padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px) + 22px); }
+.space-panel { padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
 .atlas-sky { isolation: isolate; overflow: hidden; position: relative; background: linear-gradient(148deg,#15182f 12%,#242340 63%,#352943); color: #fff1d9; }
 .atlas-sky::before { position: absolute; inset: 0; z-index: -1; content: ''; opacity: .7;
   background-image: radial-gradient(circle at 22px 13px, #fae5c6 0.7px, transparent 1.1px),radial-gradient(circle at 37px 52px, #bdbadf 0.7px, transparent 1px),radial-gradient(circle at 96px 18px, #f6ce9c 0.8px, transparent 1.2px),radial-gradient(circle at 67px 50px,#ffe5ac66 1px,transparent 1.3px);

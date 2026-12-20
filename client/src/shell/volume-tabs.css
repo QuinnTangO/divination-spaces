@@ -1,0 +1,117 @@
+/* ============================================================
+   卷签栏 VOLUME TABS —— 术数内部的顶部导航
+   替代原来各自的 fixed 底栏：图标在上、文字在下，间距留足（9px），
+   五项等分铺满，任何宽度下都不横滑、不裁切。
+   ============================================================ */
+
+/* 外层粘顶并铺满整宽背景；内层与卷内容同宽居中，PC 上不拉满 */
+.volume-tabs-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: linear-gradient(180deg, #faf6ee 0%, #faf6ee 72%, rgba(250, 246, 238, 0.94) 100%);
+  -webkit-backdrop-filter: blur(16px) saturate(118%);
+  backdrop-filter: blur(16px) saturate(118%);
+  border-bottom: 1px solid var(--hairline, #ddcfb8);
+  box-shadow: 0 10px 22px -20px rgba(70, 54, 36, 0.75);
+}
+.volume-tabs {
+  position: relative;
+  margin: 0 auto;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  padding: 0 6px;
+}
+
+/* 卷号小签 */
+.volume-tabs .volno {
+  flex: none;
+  align-self: center;
+  margin-right: 4px;
+  padding: 4px 6px;
+  border: 1px solid rgba(182, 138, 82, 0.42);
+  border-radius: 4px;
+  font: 11px/1 var(--roman, Georgia, serif);
+  letter-spacing: 0.14em;
+  color: var(--gilt-deep, #b68a52);
+}
+
+/* 卷签：图标在上、文字在下，等分，gap 是图标与文字的呼吸 */
+.volume-tabs .tab {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;                        /* ← 图标与文字间距 */
+  padding: 11px 2px 12px;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--muted, #7d6f60);
+  cursor: pointer;
+  transition: color 0.24s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.volume-tabs .tab svg {
+  width: 21px;
+  height: 21px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.28s cubic-bezier(0.22, 0.8, 0.28, 1);
+}
+.volume-tabs .tab > span[aria-hidden] {
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  flex: none;
+  font-size: 19px;
+  line-height: 1;
+}
+.volume-tabs .tab:hover { color: var(--accent, #8e3c34); }
+.volume-tabs .tab:hover svg { transform: translateY(-1px); }
+
+.volume-tabs .tab[aria-current="page"] {
+  color: var(--accent, #8e3c34);
+  font-weight: 600;
+}
+.volume-tabs .tab[aria-current="page"] svg { stroke-width: 1.9; }
+
+/* 激活下划线：金色渐变 */
+.volume-tabs .marker {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--gilt-deep, #b68a52), var(--gilt, #e3c18d) 55%, var(--gilt-pale, #f3dfba));
+  transition: transform 0.3s cubic-bezier(0.22, 0.8, 0.28, 1), width 0.3s cubic-bezier(0.22, 0.8, 0.28, 1);
+}
+
+/* 窄屏：字号与图标各收一档，间距保持 8px（不牺牲呼吸感） */
+@media (max-width: 360px) {
+  .volume-tabs { padding: 0 4px; }
+  .volume-tabs .volno { display: none; }
+  .volume-tabs .tab { gap: 8px; font-size: 11.5px; letter-spacing: 0.02em; padding-inline: 1px; }
+  .volume-tabs .tab svg { width: 19px; height: 19px; }
+  .volume-tabs .tab > span[aria-hidden] { width: 19px; height: 19px; font-size: 17px; }
+}
+
+/* 宽屏：卷签居中留白，间距更舒展 */
+@media (min-width: 720px) {
+  .volume-tabs { padding: 0 14px; }
+  .volume-tabs .tab { flex: 0 1 auto; min-width: 84px; gap: 10px; padding: 13px 16px 14px; font-size: 13px; }
+}

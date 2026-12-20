@@ -5,6 +5,7 @@ import type { Actions } from "../../../../server/src/actions";
 import { api, type ApiResponse } from "./api";
 import { CITIES } from "./cities";
 import { Wheel, type Chart } from "./Wheel";
+import { VolumeTabs } from "../../shell/VolumeTabs";
 
 const FIELDS = actionFields<typeof Actions>();
 type Profile = ApiResponse<typeof api, "listProfiles">["profiles"][number];
@@ -34,6 +35,7 @@ return (
 strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
 );
 }
+
 const ICONS = {
 home: "M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z",
 flow: "M4 19V5m0 14h16M8 15l3-4 3 2 4-6",
@@ -120,7 +122,14 @@ setTab("chart");
 
 return (
 <div className="min-h-screen">
-<main className="mx-auto max-w-2xl px-4 pb-32">
+<VolumeTabs volno="Ⅲ" active={tab} onChange={setTab} maxWidth={640} items={[
+  { key: "home", label: "首页", icon: <Icon d={ICONS.home} size={21}/> },
+  { key: "chart", label: "星盘", icon: <Icon d={ICONS.spark} size={21}/> },
+  { key: "flow", label: "行限", icon: <Icon d={ICONS.flow} size={21}/> },
+  { key: "profiles", label: "档案", icon: <Icon d={ICONS.folder} size={21}/> },
+  { key: "about", label: "说明", icon: <Icon d={ICONS.info} size={21}/> },
+]}/>
+<main className="mx-auto max-w-2xl px-4 pb-16">
 {notice && (
 <div role="status" className="soft-card mt-3 rounded-2xl px-4 py-3 text-sm text-[#b91c1c]">{notice}</div>
 )}
@@ -160,41 +169,7 @@ onLoad={loadProfile} onNotice={setNotice} invalidate={invalidate} goTab={setTab}
 )}
 {tab === "about" && <AboutPage />}
 </main>
-<BottomBar tab={tab} setTab={setTab} />
 </div>
-);
-}
-
-function BottomBar({ tab, setTab}: { tab: Tab; setTab: (t: Tab) => void}) {
-const item = (t: Tab, label: string, icon: string) => (
-<button type="button" aria-label={label} aria-current={tab === t? "page": undefined}
-onClick={() => setTab(t)}
-className={`flex flex-col items-center justify-center gap-0.5 py-2 text-[11px] ${tab === t? "text-[#c026d3] font-bold": "text-[#9a7fae]"}`}>
-<Icon d={icon} size={23} />
-<span className="whitespace-nowrap">{label}</span>
-</button>
-);
-return (
-<nav aria-label="主导航" className="fixed bottom-0 left-0 right-0 z-40 pb-safe"
-style={{ background: "rgba(255,250,253,0.92)", backdropFilter: "blur(12px)", borderTop: "1px solid #f5d7f0"}}>
-<div className="mx-auto grid max-w-2xl grid-cols-5 items-end px-1">
-{item("home", "首页", ICONS.home)}
-{item("flow", "行限", ICONS.flow)}
-<div className="flex flex-col items-center">
-<button type="button" aria-label="星盘" aria-current={tab === "chart"? "page": undefined}
-onClick={() => setTab("chart")}
-className="grad-btn -mt-7 flex h-16 w-16 items-center justify-center rounded-full border-4 border-white text-white">
-<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-<circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="4.5" />
-<path d="M12 3v3M12 18v3M3 12h3M18 12h3M12 9.5l.8 1.7L14.5 12l-1.7.8L12 14.5l-.8-1.7L9.5 12l1.7-.8z" fill="currentColor" stroke="none" />
-</svg>
-</button>
-<span className={`pb-1.5 pt-0.5 text-[11px] whitespace-nowrap ${tab === "chart"? "text-[#c026d3] font-bold": "text-[#9a7fae]"}`}>星盘</span>
-</div>
-{item("profiles", "档案", ICONS.folder)}
-{item("about", "说明", ICONS.info)}
-</div>
-</nav>
 );
 }
 
