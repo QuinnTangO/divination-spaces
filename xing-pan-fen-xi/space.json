@@ -1,0 +1,8 @@
+{
+  "description": "中国传统七政四余星盘分析，输入出生年月日时、出生地区、性别排盘解读，国外星座作部分参考。",
+  "entry": "client/dist/index.html",
+  "name": "星盘分析",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "xing-pan-fen-xi"
+}

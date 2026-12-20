@@ -1,0 +1,85 @@
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px; --text-xs--line-height: 16px;
+  --text-sm: 14px; --text-sm--line-height: 20px;
+  --text-base: 16px; --text-base--line-height: 24px;
+  --text-lg: 18px; --text-lg--line-height: 28px;
+  --text-xl: 20px; --text-xl--line-height: 28px;
+  --text-2xl: 24px; --text-2xl--line-height: 32px;
+  --text-3xl: 30px; --text-3xl--line-height: 36px;
+  --text-4xl: 36px; --text-4xl--line-height: 40px;
+  --text-5xl: 48px; --text-5xl--line-height: 52px;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #f7eefb;
+  --surface: #ffffff;
+  --text: #4a2b5c;
+  --dim: #9a7fae;
+  --border: #f0dcf2;
+  --accent: #e5639e;
+  --on-accent: #ffffff;
+  --radius: 20px;
+  --space-surface: var(--surface);
+  --space-surface-alt: #fdf3fa;
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+  --pink: #f78fb8;
+  --violet: #a78bfa;
+  --gold: #d9a441;
+}
+
+body {
+  font-family: ui-rounded, "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
+  background:
+    radial-gradient(600px 400px at 85% -5%, #ffd9ec 0%, transparent 60%),
+    radial-gradient(700px 500px at -10% 30%, #e3d4ff 0%, transparent 55%),
+    radial-gradient(500px 400px at 110% 75%, #ffe3f1 0%, transparent 55%),
+    linear-gradient(180deg, #fdf4fb 0%, #f6ecfc 45%, #fdeef6 100%);
+  background-attachment: fixed;
+  color: var(--text);
+}
+
+.serif { font-family: "Songti SC", "Noto Serif SC", "STSong", serif; }
+.grad-btn {
+  background: linear-gradient(90deg, #8b5cf6 0%, #d946ef 45%, #f472b6 100%);
+  box-shadow: 0 10px 24px rgba(217, 70, 239, 0.35);
+}
+.grad-btn:disabled { opacity: 0.55; box-shadow: none; }
+.grad-text {
+  background: linear-gradient(90deg, #7c3aed, #ec4899);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.soft-card {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 28px rgba(190, 130, 200, 0.16);
+}
+.chip-on {
+  background: linear-gradient(90deg, #8b5cf6, #ec4899);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(217, 70, 239, 0.35);
+}
+.field {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1.5px solid #f3d9f2;
+  border-radius: 16px;
+  padding: 10px 14px;
+  width: 100%;
+  color: var(--text);
+  outline: none;
+}
+.field:focus { border-color: #d946ef; }
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+}

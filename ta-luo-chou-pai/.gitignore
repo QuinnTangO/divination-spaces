@@ -1,0 +1,24 @@
+# 个人数据（解读记录/追问/今日牌）绝不进仓库
+app.db
+app.db-shm
+app.db-wal
+*.db
+*.sqlite
+blobs/
+
+# 构建产物与审计截图
+.space-build/
+.space-build-cvm/
+client/dist/
+client/dist-cvm/
+server/dist/
+audits/
+
+# Muse 运行时本地状态
+.harness/
+.xmds-icon
+
+# 依赖与杂项
+node_modules/
+.DS_Store
+*.log

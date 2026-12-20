@@ -1,0 +1,8 @@
+{
+  "description": "AI 塔罗抽牌与解读，用户输入问题、选择牌阵、亲手抽牌后获得解读。",
+  "entry": "client/dist/index.html",
+  "name": "塔罗抽牌",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "ta-luo-chou-pai"
+}

@@ -1,0 +1,8 @@
+**/app.db
+**/app.db-*
+**/audits/
+**/node_modules/
+**/dist/
+**/.space-build/
+**/.harness/
+*.muse-github-snapshot-sync.json

@@ -1,0 +1,8 @@
+{
+  "description": "六爻预测空间，用户输入问题后摇三枚铜钱起卦，查看纳甲装卦卦盘并获得 AI 解读，卦例可存档回看。",
+  "entry": "client/dist/index.html",
+  "name": "六爻预测",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "liu-yao-yu-ce"
+}

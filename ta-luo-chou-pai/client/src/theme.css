@@ -1,0 +1,103 @@
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px; --text-xs--line-height: 16px;
+  --text-sm: 14px; --text-sm--line-height: 20px;
+  --text-base: 16px; --text-base--line-height: 24px;
+  --text-lg: 18px; --text-lg--line-height: 28px;
+  --text-xl: 20px; --text-xl--line-height: 28px;
+  --text-2xl: 24px; --text-2xl--line-height: 32px;
+  --text-3xl: 30px; --text-3xl--line-height: 36px;
+  --text-4xl: 36px; --text-4xl--line-height: 40px;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #f7eefb;
+  --surface: #ffffff;
+  --text: #4a2b5c;
+  --dim: #9a7fae;
+  --border: #f0dcf2;
+  --accent: #e5639e;
+  --on-accent: #ffffff;
+  --radius: 20px;
+  --space-surface: var(--surface);
+  --space-surface-alt: #fdf3fa;
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+  --pink: #f78fb8;
+  --violet: #a78bfa;
+  --gold: #d9a441;
+}
+
+body {
+  font-family: ui-rounded, "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
+  background:
+    radial-gradient(600px 400px at 85% -5%, #ffd9ec 0%, transparent 60%),
+    radial-gradient(700px 500px at -10% 30%, #e3d4ff 0%, transparent 55%),
+    radial-gradient(500px 400px at 110% 75%, #ffe3f1 0%, transparent 55%),
+    linear-gradient(180deg, #fdf4fb 0%, #f6ecfc 45%, #fdeef6 100%);
+  background-attachment: fixed;
+  color: var(--text);
+}
+
+.grad-btn {
+  background: linear-gradient(90deg, #f78fb8 0%, #e879c6 45%, #a78bfa 100%);
+  box-shadow: 0 10px 24px rgba(232, 121, 198, 0.4);
+}
+.grad-text {
+  background: linear-gradient(90deg, #e5639e, #8b5cf6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.soft-card {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 28px rgba(190, 130, 200, 0.16);
+}
+
+/* 牌背：粉底金边，月亮抱爱心 */
+.card-back {
+  background:
+    radial-gradient(circle at 50% 38%, rgba(255, 255, 255, 0.35), transparent 55%),
+    linear-gradient(160deg, #f9a8c9 0%, #f27bab 45%, #e5639e 100%);
+  border: 2px solid #f6d9a8;
+  box-shadow: inset 0 0 0 5px rgba(255, 255, 255, 0.35), inset 0 0 0 7px rgba(217, 164, 65, 0.65),
+    0 18px 40px rgba(229, 99, 158, 0.35);
+}
+.card-face {
+  border: 2px solid #f6d9a8;
+  box-shadow: inset 0 0 0 5px rgba(255, 255, 255, 0.5), inset 0 0 0 7px rgba(217, 164, 65, 0.55),
+    0 14px 32px rgba(150, 100, 190, 0.28);
+}
+
+@keyframes floaty { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-8px) rotate(1deg); } }
+.floaty { animation: floaty 4.5s ease-in-out infinite; }
+@keyframes twinkle { 0%,100% { opacity: 0.25; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.15); } }
+.twinkle { animation: twinkle 2.6s ease-in-out infinite; }
+@keyframes shuffleL { 0%,100% { transform: translateX(0) rotate(-7deg); } 50% { transform: translateX(-26px) rotate(-14deg); } }
+@keyframes shuffleR { 0%,100% { transform: translateX(0) rotate(7deg); } 50% { transform: translateX(26px) rotate(14deg); } }
+@keyframes shuffleC { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
+.shuffle-l { animation: shuffleL 0.55s ease-in-out infinite; }
+.shuffle-r { animation: shuffleR 0.55s ease-in-out infinite; }
+.shuffle-c { animation: shuffleC 0.55s ease-in-out infinite; }
+@keyframes flipIn { from { transform: rotateY(90deg) scale(0.92); opacity: 0.4; } to { transform: rotateY(0) scale(1); opacity: 1; } }
+.flip-in { animation: flipIn 0.55s ease both; }
+@keyframes riseIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+.rise-in { animation: riseIn 0.45s ease both; }
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+.spin-slow { animation: spinSlow 14s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .floaty, .twinkle, .shuffle-l, .shuffle-r, .shuffle-c, .flip-in, .rise-in, .spin-slow { animation: none; }
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+}

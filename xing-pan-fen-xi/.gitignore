@@ -1,0 +1,23 @@
+# 依赖与构建产物
+node_modules/
+client/dist/
+client/dist-cvm/
+server/dist/
+.space-build/
+
+# 个人数据：生辰档案数据库与附件，绝不入库
+app.db
+app.db-shm
+app.db-wal
+blobs/
+
+# 审计截图与本地运行文件
+audits/
+.harness/
+
+# 环境与编辑器
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log

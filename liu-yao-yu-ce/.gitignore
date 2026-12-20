@@ -1,0 +1,38 @@
+# 个人数据：卦例数据库与截图绝不入库
+app.db
+app.db-shm
+app.db-wal
+*.db
+*.db-shm
+*.db-wal
+blobs/
+audits/
+
+# Muse 本地运行文件
+.harness/
+.space-build/
+.space-build-cvm/
+.xmds-icon
+icon.webp
+icon.png
+icon.jpg
+DATA-PLAN.md
+AGENTS.md
+
+# 构建产物与依赖
+node_modules/
+.bun-cache/
+client/dist/
+client/dist-cvm/
+server/dist/
+server/.generated/
+.tsbuildinfo
+.tsbuildinfo.client
+.tsbuildinfo.server
+*.tsbuildinfo
+
+# 环境与系统
+.env
+.env.*
+!.env.example
+.DS_Store

@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px; --text-xs--line-height: 16px;
+  --text-sm: 14px; --text-sm--line-height: 20px;
+  --text-base: 16px; --text-base--line-height: 24px;
+  --text-lg: 18px; --text-lg--line-height: 28px;
+  --text-xl: 20px; --text-xl--line-height: 28px;
+  --text-2xl: 24px; --text-2xl--line-height: 32px;
+  --text-3xl: 30px; --text-3xl--line-height: 36px;
+  --text-4xl: 36px; --text-4xl--line-height: 40px;
+  --text-5xl: 48px; --text-5xl--line-height: 52px;
+}
+:root {
+  color-scheme: light;
+  --bg: #efe6fb;
+  --surface: rgba(255,255,255,.82);
+  --text: #3d2a6b;
+  --dim: #8a76b8;
+  --border: rgba(150,120,210,.25);
+  --accent: #7c5cd6;
+  --on-accent: #ffffff;
+  --radius: 20px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+.serif { font-family: "Noto Serif SC", "Songti SC", "STSong", serif; }
+body { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+.grad { background: linear-gradient(92deg, #7a5ce0 0%, #b06fd6 45%, #f28bb4 100%); }
+.grad-text { background: linear-gradient(92deg,#6d4fc4,#c05a9e); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.card { background: var(--surface); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.7); border-radius: 26px; box-shadow: 0 14px 36px rgba(109,79,196,.16); }
+@keyframes coinflip { 0%{transform:rotateY(0) translateY(0)} 30%{transform:rotateY(540deg) translateY(-26px)} 60%{transform:rotateY(900deg) translateY(4px)} 100%{transform:rotateY(1080deg) translateY(0)} }
+.coin-flipping { animation: coinflip .85s ease-in-out; }
+@keyframes floaty { 0%,100%{transform:translateY(0) rotate(var(--r,0deg))} 50%{transform:translateY(-7px) rotate(var(--r,0deg))} }
+.coin-float { animation: floaty 3.6s ease-in-out infinite; }
+@keyframes twinkle { 0%,100%{opacity:.25} 50%{opacity:1} }
+.star { animation: twinkle 2.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .coin-flipping,.coin-float,.star{animation:none} }
+@layer base { button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]) { min-height: 2rem; } }
+.card-gold { position: relative; border: 1px solid rgba(201,162,75,.45); box-shadow: 0 18px 44px rgba(109,79,196,.20), inset 0 1px 0 rgba(255,255,255,.9); }
+.corner::before,.corner::after { content:""; position:absolute; width:22px; height:22px; border-color:rgba(201,162,75,.75); border-style:solid; pointer-events:none; }
+.corner::before { top:8px; left:8px; border-width:2px 0 0 2px; border-top-left-radius:14px; }
+.corner::after { bottom:8px; right:8px; border-width:0 2px 2px 0; border-bottom-right-radius:14px; }
+.gold-line { height:1px; background:linear-gradient(90deg,transparent,rgba(201,162,75,.8),transparent); }
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+.bagua-spin { animation: spinSlow 60s linear infinite; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(10px);} to { opacity:1; transform:none;} }
+.fade-up { animation: fadeUp .45s ease both; }
+@keyframes glowPulse { 0%,100%{ box-shadow:0 12px 30px rgba(192,90,158,.45);} 50%{ box-shadow:0 12px 42px rgba(124,92,214,.65);} }
+.btn-glow { animation: glowPulse 3s ease-in-out infinite; }
+.row-hl { background: linear-gradient(90deg, rgba(240,230,255,.95), rgba(253,231,241,.95)) !important; outline:1px solid rgba(192,90,158,.5); border-radius:12px; }
+.vtext { writing-mode: vertical-rl; letter-spacing:.35em; }
+.title-gold { background: linear-gradient(180deg,#5b3a9e 20%,#7c5cd6 55%,#c05a9e 90%); -webkit-background-clip:text; background-clip:text; color:transparent; filter: drop-shadow(0 1px 0 rgba(255,236,190,.9)) drop-shadow(0 3px 6px rgba(109,79,196,.25)); }
+@media (prefers-reduced-motion: reduce) { .bagua-spin,.fade-up,.btn-glow{animation:none} }
