@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "noEmit": true,
+    "types": ["bun-types", "react", "react-dom"],
+    "paths": {
+      "@hatch/space-sdk": ["./tools/local/sdk.ts"],
+      "@hatch/space-sdk/client": ["./tools/local/client.ts"],
+      "@hatch/space-sdk/fields": ["./tools/local/fields.ts"]
+    }
+  },
+  "include": ["client/src/**/*", "server/src/**/*", "shared/**/*", "tools/local/*.ts", "tests/**/*.ts"]
+}

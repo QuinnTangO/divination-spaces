@@ -1,0 +1,397 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-labelledby="svg-title svg-desc" width="1440" height="1120" viewBox="0 0 1440 1120">
+<title id="svg-title">星象典藏 · 统一入口</title>
+<desc id="svg-desc">夜色与暖纸，塔罗、六爻和七政四余三个独立入口。</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#171827"/><stop offset=".52" stop-color="#111321"/><stop offset="1" stop-color="#242031"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-20%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
+ <pattern id="stars" width="74" height="74" patternUnits="userSpaceOnUse"><circle cx="9" cy="14" r="1.2" fill="#e7ce9b" opacity=".48"/><circle cx="52" cy="48" r=".8" fill="#fff4df" opacity=".42"/><path d="M32 6v6M29 9h6" stroke="#e7ce9b" stroke-width=".6" opacity=".26"/></pattern>
+ <clipPath id="screen"><rect x="520" y="166" width="400" height="866" rx="46"/></clipPath>
+<linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf7ed"/><stop offset="1" stop-color="#eee6d8"/></linearGradient>
+<linearGradient id="midnight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16192e"/><stop offset="0.66" stop-color="#242341"/><stop offset="1" stop-color="#302741"/></linearGradient>
+<linearGradient id="stamp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fcdeb3"/><stop offset="0.45" stop-color="#e9c496"/><stop offset="1" stop-color="#b58c58"/></linearGradient>
+<linearGradient id="cinnabar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bb5e48"/><stop offset="1" stop-color="#963d33"/></linearGradient>
+<radialGradient id="moonlight"><stop stop-color="#927396" stop-opacity=".6"/><stop offset="1" stop-color="#927396" stop-opacity="0"/></radialGradient>
+<radialGradient id="firelight"><stop stop-color="#bd7352" stop-opacity=".6"/><stop offset="1" stop-color="#bd7352" stop-opacity="0"/></radialGradient>
+<g id="brand-icon"><circle r="14.7" fill="none" stroke="#dfc48e" stroke-width=".8"/><path d="M2 -10A10 10 0 1 0 10 2A9.6 9.6 0 0 1 2 -10Z" fill="#e1c48e"/><path d="M5 -10L6.4 -5.3 11 -4 6.4 -2.6 5 2 3.6 -2.6 -1 -4 3.6 -5.3Z" fill="#ffe8ae"/></g>
+<g id="nav-atlas"><path d="M0 9Q-4 5 -11 7V-7Q-5 -9 0 -5Q5 -9 11 -7V7Q4 5 0 9ZM0 -5V9M-7 -3Q-5 -3 -3 -2M7 -3Q5 -3 3 -2"/></g>
+<g id="nav-tarot"><g transform="rotate(12)"><rect x="-6" y="-10" rx="2.4" width="13" height="20"/><path d="M.5 -5L2 -1 5 0 2 1 .5 5 -1 1 -4 0 -1 -1Z"/></g><path d="M-8 -8L-11 -7 -8 9 -5.5 8"/></g>
+<g id="nav-hex"><path d="M-10 -9H10M-10 -5.4H10M-10 -1.8H-2M2 -1.8H10M-10 1.8H10M-10 5.4H-2M2 5.4H10M-10 9H10" stroke-width="2.1" stroke-linecap="butt"/></g>
+<g id="nav-chart"><circle r="9.5"/><ellipse rx="13" ry="4.5" transform="rotate(-32)"/><circle r="1.7"/><circle cx="7" cy="-7" r="1.5"/></g>
+<g id="nav-settings"><path d="M-9 -6H-4M0 -6H9M-9 0H3M7 0H9M-9 6H-2M2 6H9"/><circle cx="-2" cy="-6" r="2"/><circle cx="5" r="2"/><circle cy="6" r="2"/></g>
+<g id="back"><path d="M4 -8L-4 0 4 8" stroke="#e9d6b0" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g id="share"><path d="M0 3V-10M-5 -5L0 -10 5 -5M-5 -1H-9V9H9V-1H5" fill="none" stroke="#e9d6b0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+</defs>
+<rect width="1440" height="1120" fill="url(#bg)"/>
+<rect width="1440" height="1120" fill="url(#stars)" opacity=".55"/>
+<circle cx="1180" cy="270" r="165" fill="#b58a56" opacity=".06"/>
+<text x="86" y="78" fill="#e4cfaa" font-family="Georgia,serif" font-size="13" letter-spacing="4">DIVINATION ATLAS · VISUAL STUDY 01</text>
+<text x="86" y="142" fill="#f7f1e6" font-family="'Noto Serif SC','Songti SC',serif" font-size="36" letter-spacing="2">星象典藏 · 统一入口</text>
+<text x="88" y="178" fill="#aaa8b5" font-family="'Noto Sans SC','PingFang SC',sans-serif" font-size="13">三种术数，一处入口。</text>
+<rect x="516" y="162" width="408" height="874" rx="50" fill="#000" opacity=".56" filter="url(#shadow)"/>
+<rect x="510" y="156" width="420" height="886" rx="50" fill="#090b12" stroke="#8d7759" stroke-width="1.2"/>
+<g clip-path="url(#screen)">
+<g transform="translate(520 166)">
+<rect x="0" y="0" width="400" height="866" fill="url(#paper)"/>
+<rect x="0" y="0" width="400" height="246" fill="url(#midnight)"/>
+<circle cx="166.1" cy="118.9" r="0.45" fill="#efd39f" opacity="0.48"/>
+<circle cx="120.6" cy="51.6" r="1.05" fill="#efd39f" opacity="0.32"/>
+<circle cx="305.8" cy="150.0" r="0.7" fill="#c2c6e5" opacity="0.63"/>
+<circle cx="235.8" cy="166.4" r="0.7" fill="#f7e6cc" opacity="0.3"/>
+<circle cx="331.5" cy="134.9" r="0.45" fill="#c2c6e5" opacity="0.3"/>
+<circle cx="46.1" cy="207.3" r="0.45" fill="#c2c6e5" opacity="0.74"/>
+<circle cx="120.7" cy="77.0" r="0.45" fill="#f7e6cc" opacity="0.54"/>
+<circle cx="82.8" cy="31.6" r="0.55" fill="#efd39f" opacity="0.29"/>
+<circle cx="376.9" cy="148.1" r="0.45" fill="#c2c6e5" opacity="0.67"/>
+<circle cx="291.6" cy="142.5" r="0.7" fill="#f7e6cc" opacity="0.74"/>
+<circle cx="250.9" cy="129.1" r="1.05" fill="#efd39f" opacity="0.4"/>
+<circle cx="184.0" cy="172.3" r="0.7" fill="#c2c6e5" opacity="0.74"/>
+<circle cx="330.7" cy="13.2" r="0.55" fill="#efd39f" opacity="0.39"/>
+<circle cx="15.6" cy="163.7" r="1.05" fill="#c2c6e5" opacity="0.42"/>
+<circle cx="370.8" cy="123.5" r="0.8" fill="#efd39f" opacity="0.47"/>
+<circle cx="52.9" cy="51.4" r="0.45" fill="#f7e6cc" opacity="0.7"/>
+<circle cx="268.2" cy="104.5" r="0.55" fill="#efd39f" opacity="0.8"/>
+<circle cx="290.8" cy="5.1" r="0.7" fill="#c2c6e5" opacity="0.3"/>
+<circle cx="38.4" cy="96.3" r="0.55" fill="#c2c6e5" opacity="0.56"/>
+<circle cx="269.1" cy="185.9" r="0.45" fill="#f7e6cc" opacity="0.54"/>
+<circle cx="383.6" cy="210.4" r="1.05" fill="#c2c6e5" opacity="0.45"/>
+<circle cx="314.7" cy="17.9" r="0.8" fill="#f7e6cc" opacity="0.49"/>
+<circle cx="125.4" cy="191.1" r="0.8" fill="#efd39f" opacity="0.44"/>
+<circle cx="60.3" cy="32.1" r="0.55" fill="#efd39f" opacity="0.8"/>
+<circle cx="161.3" cy="77.2" r="0.8" fill="#efd39f" opacity="0.42"/>
+<circle cx="230.1" cy="32.3" r="1.05" fill="#c2c6e5" opacity="0.74"/>
+<circle cx="102.9" cy="152.7" r="1.05" fill="#f7e6cc" opacity="0.3"/>
+<circle cx="113.8" cy="91.4" r="0.55" fill="#f7e6cc" opacity="0.41"/>
+<circle cx="98.5" cy="130.6" r="1.05" fill="#efd39f" opacity="0.45"/>
+<circle cx="134.3" cy="109.3" r="0.45" fill="#efd39f" opacity="0.79"/>
+<circle cx="165.0" cy="138.6" r="0.8" fill="#f7e6cc" opacity="0.59"/>
+<circle cx="251.6" cy="205.9" r="1.05" fill="#f7e6cc" opacity="0.39"/>
+<circle cx="69.7" cy="35.3" r="0.45" fill="#f7e6cc" opacity="0.44"/>
+<circle cx="214.6" cy="48.9" r="0.55" fill="#efd39f" opacity="0.37"/>
+<circle cx="16.0" cy="29.6" r="0.8" fill="#c2c6e5" opacity="0.55"/>
+<circle cx="253.8" cy="69.3" r="0.55" fill="#f7e6cc" opacity="0.79"/>
+<circle cx="251.4" cy="147.9" r="0.45" fill="#f7e6cc" opacity="0.57"/>
+<circle cx="368.0" cy="211.3" r="1.05" fill="#f7e6cc" opacity="0.27"/>
+<circle cx="314.0" cy="28.8" r="0.45" fill="#efd39f" opacity="0.3"/>
+<circle cx="224.8" cy="185.8" r="0.55" fill="#f7e6cc" opacity="0.66"/>
+<circle cx="114.3" cy="84.1" r="0.7" fill="#efd39f" opacity="0.6"/>
+<circle cx="377.9" cy="67.5" r="0.8" fill="#efd39f" opacity="0.64"/>
+<circle cx="75.7" cy="41.9" r="0.8" fill="#f7e6cc" opacity="0.53"/>
+<circle cx="311.4" cy="150.0" r="0.8" fill="#f7e6cc" opacity="0.84"/>
+<circle cx="193.6" cy="27.8" r="0.7" fill="#c2c6e5" opacity="0.37"/>
+<circle cx="329.7" cy="105.8" r="0.55" fill="#f7e6cc" opacity="0.28"/>
+<circle cx="96.0" cy="95.0" r="0.45" fill="#f7e6cc" opacity="0.57"/>
+<circle cx="278.1" cy="24.6" r="0.55" fill="#c2c6e5" opacity="0.43"/>
+<circle cx="76.0" cy="139.2" r="0.7" fill="#c2c6e5" opacity="0.67"/>
+<circle cx="344.4" cy="76.0" r="0.8" fill="#efd39f" opacity="0.59"/>
+<circle cx="28.2" cy="39.6" r="0.55" fill="#c2c6e5" opacity="0.46"/>
+<circle cx="264.9" cy="203.8" r="0.55" fill="#efd39f" opacity="0.72"/>
+<circle cx="192.3" cy="204.0" r="0.45" fill="#f7e6cc" opacity="0.48"/>
+<circle cx="71.9" cy="58.9" r="0.55" fill="#c2c6e5" opacity="0.28"/>
+<circle cx="39.5" cy="173.1" r="0.45" fill="#efd39f" opacity="0.58"/>
+<circle cx="282.3" cy="76.0" r="0.8" fill="#efd39f" opacity="0.81"/>
+<circle cx="136.8" cy="52.5" r="1.05" fill="#f7e6cc" opacity="0.28"/>
+<circle cx="13.9" cy="7.3" r="1.05" fill="#c2c6e5" opacity="0.31"/>
+<circle cx="349.7" cy="132.1" r="0.55" fill="#c2c6e5" opacity="0.61"/>
+<circle cx="220.8" cy="122.4" r="0.45" fill="#f7e6cc" opacity="0.54"/>
+<circle cx="326.1" cy="114.4" r="0.55" fill="#efd39f" opacity="0.57"/>
+<circle cx="53.0" cy="115.3" r="0.55" fill="#efd39f" opacity="0.32"/>
+<circle cx="348.5" cy="63.2" r="1.05" fill="#f7e6cc" opacity="0.31"/>
+<circle cx="205.3" cy="151.6" r="0.45" fill="#f7e6cc" opacity="0.37"/>
+<circle cx="15.3" cy="151.6" r="0.8" fill="#efd39f" opacity="0.27"/>
+<circle cx="104.4" cy="44.8" r="1.05" fill="#f7e6cc" opacity="0.51"/>
+<circle cx="170.8" cy="73.8" r="0.45" fill="#f7e6cc" opacity="0.45"/>
+<circle cx="252.2" cy="118.0" r="1.05" fill="#f7e6cc" opacity="0.35"/>
+<circle cx="26.1" cy="165.7" r="1.05" fill="#c2c6e5" opacity="0.32"/>
+<circle cx="116.2" cy="55.3" r="0.7" fill="#c2c6e5" opacity="0.61"/>
+<circle cx="356.4" cy="100.5" r="1.05" fill="#efd39f" opacity="0.83"/>
+<circle cx="197.1" cy="54.7" r="0.55" fill="#f7e6cc" opacity="0.35"/>
+<g transform="translate(310 131)">
+<circle cx="0" cy="0" r="78" fill="url(#moonlight)" opacity="0.88"/>
+<circle cx="0" cy="0" r="68" fill="none" stroke="#d1aa76" stroke-width="0.6" opacity="0.75"/>
+<circle cx="0" cy="0" r="64" fill="none" stroke="#ceaf7c" stroke-width="0.48" opacity="0.8"/>
+<path d="M0.00 -57.00L0.00 -63.00M3.18 -60.72L3.30 -62.91M6.36 -60.47L6.59 -62.65M9.51 -60.05L9.86 -62.22M12.64 -59.47L13.10 -61.62M14.75 -55.06L16.31 -60.85M18.79 -57.82L19.47 -59.92M21.79 -56.76L22.58 -58.82M24.73 -55.54L25.62 -57.55M27.60 -54.17L28.60 -56.13M28.50 -49.36L31.50 -54.56M33.11 -50.99L34.31 -52.84M35.74 -49.19L37.03 -50.97M38.26 -47.25L39.65 -48.96M40.68 -45.18L42.16 -46.82M40.31 -40.31L44.55 -44.55M45.18 -40.68L46.82 -42.16M47.25 -38.26L48.96 -39.65M49.19 -35.74L50.97 -37.03M50.99 -33.11L52.84 -34.31M49.36 -28.50L54.56 -31.50M54.17 -27.60L56.13 -28.60M55.54 -24.73L57.55 -25.62M56.76 -21.79L58.82 -22.58M57.82 -18.79L59.92 -19.47M55.06 -14.75L60.85 -16.31M59.47 -12.64L61.62 -13.10M60.05 -9.51L62.22 -9.86M60.47 -6.36L62.65 -6.59M60.72 -3.18L62.91 -3.30M57.00 -0.00L63.00 -0.00M60.72 3.18L62.91 3.30M60.47 6.36L62.65 6.59M60.05 9.51L62.22 9.86M59.47 12.64L61.62 13.10M55.06 14.75L60.85 16.31M57.82 18.79L59.92 19.47M56.76 21.79L58.82 22.58M55.54 24.73L57.55 25.62M54.17 27.60L56.13 28.60M49.36 28.50L54.56 31.50M50.99 33.11L52.84 34.31M49.19 35.74L50.97 37.03M47.25 38.26L48.96 39.65M45.18 40.68L46.82 42.16M40.31 40.31L44.55 44.55M40.68 45.18L42.16 46.82M38.26 47.25L39.65 48.96M35.74 49.19L37.03 50.97M33.11 50.99L34.31 52.84M28.50 49.36L31.50 54.56M27.60 54.17L28.60 56.13M24.73 55.54L25.62 57.55M21.79 56.76L22.58 58.82M18.79 57.82L19.47 59.92M14.75 55.06L16.31 60.85M12.64 59.47L13.10 61.62M9.51 60.05L9.86 62.22M6.36 60.47L6.59 62.65M3.18 60.72L3.30 62.91M0.00 57.00L0.00 63.00M-3.18 60.72L-3.30 62.91M-6.36 60.47L-6.59 62.65M-9.51 60.05L-9.86 62.22M-12.64 59.47L-13.10 61.62M-14.75 55.06L-16.31 60.85M-18.79 57.82L-19.47 59.92M-21.79 56.76L-22.58 58.82M-24.73 55.54L-25.62 57.55M-27.60 54.17L-28.60 56.13M-28.50 49.36L-31.50 54.56M-33.11 50.99L-34.31 52.84M-35.74 49.19L-37.03 50.97M-38.26 47.25L-39.65 48.96M-40.68 45.18L-42.16 46.82M-40.31 40.31L-44.55 44.55M-45.18 40.68L-46.82 42.16M-47.25 38.26L-48.96 39.65M-49.19 35.74L-50.97 37.03M-50.99 33.11L-52.84 34.31M-49.36 28.50L-54.56 31.50M-54.17 27.60L-56.13 28.60M-55.54 24.73L-57.55 25.62M-56.76 21.79L-58.82 22.58M-57.82 18.79L-59.92 19.47M-55.06 14.75L-60.85 16.31M-59.47 12.64L-61.62 13.10M-60.05 9.51L-62.22 9.86M-60.47 6.36L-62.65 6.59M-60.72 3.18L-62.91 3.30M-57.00 0.00L-63.00 0.00M-60.72 -3.18L-62.91 -3.30M-60.47 -6.36L-62.65 -6.59M-60.05 -9.51L-62.22 -9.86M-59.47 -12.64L-61.62 -13.10M-55.06 -14.75L-60.85 -16.31M-57.82 -18.79L-59.92 -19.47M-56.76 -21.79L-58.82 -22.58M-55.54 -24.73L-57.55 -25.62M-54.17 -27.60L-56.13 -28.60M-49.36 -28.50L-54.56 -31.50M-50.99 -33.11L-52.84 -34.31M-49.19 -35.74L-50.97 -37.03M-47.25 -38.26L-48.96 -39.65M-45.18 -40.68L-46.82 -42.16M-40.31 -40.31L-44.55 -44.55M-40.68 -45.18L-42.16 -46.82M-38.26 -47.25L-39.65 -48.96M-35.74 -49.19L-37.03 -50.97M-33.11 -50.99L-34.31 -52.84M-28.50 -49.36L-31.50 -54.56M-27.60 -54.17L-28.60 -56.13M-24.73 -55.54L-25.62 -57.55M-21.79 -56.76L-22.58 -58.82M-18.79 -57.82L-19.47 -59.92M-14.75 -55.06L-16.31 -60.85M-12.64 -59.47L-13.10 -61.62M-9.51 -60.05L-9.86 -62.22M-6.36 -60.47L-6.59 -62.65M-3.18 -60.72L-3.30 -62.91" stroke="#e5c691" stroke-width="0.7" fill="none" opacity="0.7"/>
+<circle cx="0" cy="0" r="52" fill="none" stroke="#e5c691" stroke-width="0.6" opacity="0.55" stroke-dasharray="1.5 3.8"/>
+<g transform="rotate(-28)">
+<ellipse cx="0" cy="0" rx="85" ry="23" fill="none" stroke="#f7db9e" stroke-width="0.7" opacity="0.7"/>
+</g>
+<circle cx="0" cy="0" r="43" fill="none" stroke="#edcd91" stroke-width="0.45" opacity="0.6"/>
+<path d="M-3 -36A36 36 0 1 0 34 12A34 34 0 0 1 -3 -36Z" fill="url(#stamp)"/>
+<path d="M-9 -31A32 32 0 0 0 24 22M-16 -25A28 28 0 0 0 18 25" stroke="#976c55" stroke-width="0.5" fill="none" opacity="0.62"/>
+<circle cx="-19" cy="-13" r="2.6" fill="none" stroke="#916b4d" stroke-width="0.6" opacity="0.6"/>
+<circle cx="-22" cy="7" r="1.2" fill="#8f6243" opacity="0.6"/>
+<circle cx="-14" cy="1" r="1.7" fill="#8f6243" opacity="0.4"/>
+<circle cx="3" cy="22" r="2.4" fill="none" stroke="#926041" stroke-width="0.55" opacity="0.55"/>
+<g transform="translate(19 -14)">
+<g transform="scale(1.30)">
+<path d="M0 -10C.9 -2.2 1.6 -1 8 0C1.6 1 .9 2.2 0 10C-.9 2.2 -1.6 1 -8 0C-1.6 -1 -.9 -2.2 0 -10Z" fill="#f4d598" opacity="1"/>
+</g>
+</g>
+<g transform="translate(7 -5)">
+<g transform="scale(0.45)">
+<path d="M0 -10C.9 -2.2 1.6 -1 8 0C1.6 1 .9 2.2 0 10C-.9 2.2 -1.6 1 -8 0C-1.6 -1 -.9 -2.2 0 -10Z" fill="#f4d598" opacity="1"/>
+</g>
+</g>
+<g transform="translate(34 -23)">
+<g transform="scale(0.40)">
+<path d="M0 -10C.9 -2.2 1.6 -1 8 0C1.6 1 .9 2.2 0 10C-.9 2.2 -1.6 1 -8 0C-1.6 -1 -.9 -2.2 0 -10Z" fill="#f4d598" opacity="1"/>
+</g>
+</g>
+<g transform="translate(-41 -40)">
+<g transform="scale(0.40)">
+<path d="M0 -10C.9 -2.2 1.6 -1 8 0C1.6 1 .9 2.2 0 10C-.9 2.2 -1.6 1 -8 0C-1.6 -1 -.9 -2.2 0 -10Z" fill="#f4d598" opacity="1"/>
+</g>
+</g>
+<circle cx="40" cy="-50" r="3.5" fill="#f7ddb1"/>
+<circle cx="-57" cy="30" r="2.1" fill="#e9c578"/>
+<g transform="rotate(0)">
+<g transform="translate(0 -68)">
+<path d="M0 -4L2.68 0 0 4 -2.68 0Z" fill="#efce95" opacity="1"/>
+</g>
+</g>
+<g transform="rotate(90)">
+<g transform="translate(0 -68)">
+<path d="M0 -4L2.68 0 0 4 -2.68 0Z" fill="#efce95" opacity="1"/>
+</g>
+</g>
+<g transform="rotate(180)">
+<g transform="translate(0 -68)">
+<path d="M0 -4L2.68 0 0 4 -2.68 0Z" fill="#efce95" opacity="1"/>
+</g>
+</g>
+<g transform="rotate(270)">
+<g transform="translate(0 -68)">
+<path d="M0 -4L2.68 0 0 4 -2.68 0Z" fill="#efce95" opacity="1"/>
+</g>
+</g>
+</g>
+<use xlink:href="#brand-icon" x="39" y="41"/>
+<text x="64" y="46" fill="#f3e6ce" font-family="'Songti SC','Noto Serif CJK SC','Noto Serif SC','STSong','Source Han Serif SC',serif" font-size="15" letter-spacing="2" font-weight="600">青棠手记</text>
+<text x="375" y="45" fill="#ecd0a1" font-family="'Baskerville','Georgia','Times New Roman',serif" font-size="10.2" letter-spacing="1.55" text-anchor="end">DIVINATION   /   ATLAS</text>
+<path d="M25 67H216" stroke="#d9b480" stroke-width="0.5" fill="none" opacity="0.5"/>
+<g transform="translate(220 67)">
+<path d="M0 -2.9L1.94 0 0 2.9 -1.94 0Z" fill="#d9b480" opacity="1"/>
+</g>
+<text x="25" y="124" fill="#fff2d8" font-family="'Songti SC','Noto Serif CJK SC','Noto Serif SC','STSong','Source Han Serif SC',serif" font-size="34" letter-spacing="4" font-weight="600">星象典藏</text>
+<text x="26" y="156" fill="#e0d7e0" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="15">此刻，你想问些什么？</text>
+<path d="M0 183L19 178 46 185 73 174 97 182 123 179 161 189 193 182 218 174 242 180 271 169 300 179 329 166 368 175 400 164V241H0Z" fill="#444260"/>
+<path d="M0 195L31 186 63 193 84 185 115 196 146 193 173 199 216 182 241 192 272 178 300 186 329 175 350 180 372 172 400 179V246H0Z" fill="#34334e"/>
+<path d="M0 206L30 196 71 202 90 194 115 201 155 199 178 202 200 193 219 190 244 198 277 190 306 197 351 182 371 193 400 187V246H0Z" fill="#23243b"/>
+<path d="M0 183L19 178 46 185 73 174 97 182 123 179 161 189 193 182 218 174 242 180 271 169 300 179 329 166 368 175 400 164M0 195L31 186 63 193 84 185 115 196 146 193 173 199 216 182 241 192 272 178 300 186 329 175 350 180 372 172 400 179" stroke="#d9b892" stroke-width="0.56" fill="none" opacity="0.72"/>
+<path d="M21 167H80M183 167H209M211 160H233M315 147H367M322 152H381" stroke="#e7cc90" stroke-width="0.6" fill="none" opacity="0.63"/>
+<g transform="translate(194 92)">
+<g transform="scale(0.50)">
+<path d="M0 -10C.9 -2.2 1.6 -1 8 0C1.6 1 .9 2.2 0 10C-.9 2.2 -1.6 1 -8 0C-1.6 -1 -.9 -2.2 0 -10Z" fill="#f4d598" opacity="1"/>
+</g>
+</g>
+<g transform="translate(222 137)">
+<g transform="scale(0.34)">
+<path d="M0 -10C.9 -2.2 1.6 -1 8 0C1.6 1 .9 2.2 0 10C-.9 2.2 -1.6 1 -8 0C-1.6 -1 -.9 -2.2 0 -10Z" fill="#f4d598" opacity="1"/>
+</g>
+</g>
+<g transform="translate(73 174)">
+<path d="M0 0L-12 12M3 1L-6 9M7 3L2 8M12 4L6 9" stroke="#d9b892" stroke-width="0.52" fill="none" opacity="0.65"/>
+</g>
+<g transform="translate(218 174)">
+<path d="M0 0L-12 12M3 1L-6 9M7 3L2 8M12 4L6 9" stroke="#d9b892" stroke-width="0.52" fill="none" opacity="0.65"/>
+</g>
+<g transform="translate(271 169)">
+<path d="M0 0L-12 12M3 1L-6 9M7 3L2 8M12 4L6 9" stroke="#d9b892" stroke-width="0.52" fill="none" opacity="0.65"/>
+</g>
+<g transform="translate(329 166)">
+<path d="M0 0L-12 12M3 1L-6 9M7 3L2 8M12 4L6 9" stroke="#d9b892" stroke-width="0.52" fill="none" opacity="0.65"/>
+</g>
+<g transform="translate(372 172)">
+<path d="M0 0L-12 12M3 1L-6 9M7 3L2 8M12 4L6 9" stroke="#d9b892" stroke-width="0.52" fill="none" opacity="0.65"/>
+</g>
+<rect x="20" y="210" width="360" height="78" rx="17" fill="#c8b9a7" opacity="0.27"/>
+<rect x="20" y="206" width="360" height="78" rx="17" fill="#fffaf0" stroke="#ddcdb4" stroke-width="1"/>
+<circle cx="57" cy="245" r="22" fill="#f4e6d0"/>
+<g transform="translate(57 245)">
+<path d="M0.00 -12.00L0.00 -18.00M3.11 -11.59L4.66 -17.39M6.00 -10.39L9.00 -15.59M8.49 -8.49L12.73 -12.73M10.39 -6.00L15.59 -9.00M11.59 -3.11L17.39 -4.66M12.00 -0.00L18.00 -0.00M11.59 3.11L17.39 4.66M10.39 6.00L15.59 9.00M8.49 8.49L12.73 12.73M6.00 10.39L9.00 15.59M3.11 11.59L4.66 17.39M0.00 12.00L0.00 18.00M-3.11 11.59L-4.66 17.39M-6.00 10.39L-9.00 15.59M-8.49 8.49L-12.73 12.73M-10.39 6.00L-15.59 9.00M-11.59 3.11L-17.39 4.66M-12.00 0.00L-18.00 0.00M-11.59 -3.11L-17.39 -4.66M-10.39 -6.00L-15.59 -9.00M-8.49 -8.49L-12.73 -12.73M-6.00 -10.39L-9.00 -15.59M-3.11 -11.59L-4.66 -17.39" stroke="#955d45" stroke-width="0.9" fill="none" opacity="0.75"/>
+<circle cx="0" cy="0" r="9" fill="none" stroke="#9f4d40" stroke-width="1.4"/>
+<circle cx="0" cy="0" r="6.5" fill="#b7503a"/>
+<g transform="translate(13 -12)">
+<g transform="scale(0.33)">
+<path d="M0 -10C.9 -2.2 1.6 -1 8 0C1.6 1 .9 2.2 0 10C-.9 2.2 -1.6 1 -8 0C-1.6 -1 -.9 -2.2 0 -10Z" fill="#ab5d3a" opacity="1"/>
+</g>
+</g>
+</g>
+<text x="93" y="242" fill="#392f36" font-family="'Songti SC','Noto Serif CJK SC','Noto Serif SC','STSong','Source Han Serif SC',serif" font-size="17" letter-spacing="1" font-weight="600">今日一牌</text>
+<text x="93" y="264" fill="#756459" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13">翻开今天的塔罗指引</text>
+<g transform="translate(350 245)">
+<path d="M-6 0H7M1 -6L7 0L1 6" stroke="#99513d" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="23" y="328" fill="#342e36" font-family="'Songti SC','Noto Serif CJK SC','Noto Serif SC','STSong','Source Han Serif SC',serif" font-size="21" letter-spacing="1" font-weight="600">选择一门术数</text>
+<path d="M188 321H319" stroke="#bca888" stroke-width="0.8" fill="none"/>
+<g transform="translate(184 321)">
+<path d="M0 -3.6L2.41 0 0 3.6 -2.41 0Z" fill="#b79b68" opacity="1"/>
+</g>
+<text x="376" y="326" fill="#7a644d" font-family="'Songti SC','Noto Serif CJK SC','Noto Serif SC','STSong','Source Han Serif SC',serif" font-size="12" letter-spacing="1" text-anchor="end">三  卷</text>
+<g transform="translate(20 349)">
+<rect x="0" y="2" width="360" height="105" rx="15" fill="#c4b5a3" opacity="0.19"/>
+<rect x="0" y="0" width="360" height="105" rx="15" fill="#fffaf1" stroke="#dfd3bd" stroke-width="0.95"/>
+<rect x="13" y="13" width="79" height="79" rx="12" fill="#f5e4db"/>
+<g transform="translate(52.5 52.5)">
+<g transform="rotate(-15)">
+<rect x="-24" y="-25" width="33" height="51" rx="3" fill="#f0d3aa" stroke="#974e43" stroke-width="1"/>
+</g>
+<g transform="rotate(7)">
+<rect x="-17" y="-27" width="36" height="55" rx="3.2" fill="#723040" stroke="#aa8059" stroke-width="1"/>
+<rect x="-14" y="-24" width="30" height="49" rx="1.4" fill="none" stroke="#f3d5a2" stroke-width="0.7"/>
+<path d="M0.00 -7.00L0.00 -12.00M1.81 -6.76L3.11 -11.59M3.50 -6.06L6.00 -10.39M4.95 -4.95L8.49 -8.49M6.06 -3.50L10.39 -6.00M6.76 -1.81L11.59 -3.11M7.00 -0.00L12.00 -0.00M6.76 1.81L11.59 3.11M6.06 3.50L10.39 6.00M4.95 4.95L8.49 8.49M3.50 6.06L6.00 10.39M1.81 6.76L3.11 11.59M0.00 7.00L0.00 12.00M-1.81 6.76L-3.11 11.59M-3.50 6.06L-6.00 10.39M-4.95 4.95L-8.49 8.49M-6.06 3.50L-10.39 6.00M-6.76 1.81L-11.59 3.11M-7.00 0.00L-12.00 0.00M-6.76 -1.81L-11.59 -3.11M-6.06 -3.50L-10.39 -6.00M-4.95 -4.95L-8.49 -8.49M-3.50 -6.06L-6.00 -10.39M-1.81 -6.76L-3.11 -11.59" stroke="#e7bd7b" stroke-width="0.56" fill="none" opacity="0.9"/>
+<circle cx="0" cy="0" r="6.7" fill="#e9c88d"/>
+<path d="M-6 0Q0 -6 6 0Q0 6 -6 0Z" fill="#692e44"/>
+<circle cx="0" cy="0" r="1.9" fill="#efd49e"/>
+<g transform="translate(0 -17)">
+<g transform="scale(0.40)">
+<path d="M0 -10C.9 -2.2 1.6 -1 8 0C1.6 1 .9 2.2 0 10C-.9 2.2 -1.6 1 -8 0C-1.6 -1 -.9 -2.2 0 -10Z" fill="#f4d598" opacity="1"/>
+</g>
+</g>
+<g transform="translate(0 17)">
+<g transform="scale(0.40)">
+<path d="M0 -10C.9 -2.2 1.6 -1 8 0C1.6 1 .9 2.2 0 10C-.9 2.2 -1.6 1 -8 0C-1.6 -1 -.9 -2.2 0 -10Z" fill="#f4d598" opacity="1"/>
+</g>
+</g>
+<circle cx="-9" cy="-18" r="1.1" fill="#f7d59b"/>
+<circle cx="9" cy="18" r="1.1" fill="#f5d49a"/>
+</g>
+<g transform="translate(24 -20)">
+<g transform="scale(0.50)">
+<path d="M0 -10C.9 -2.2 1.6 -1 8 0C1.6 1 .9 2.2 0 10C-.9 2.2 -1.6 1 -8 0C-1.6 -1 -.9 -2.2 0 -10Z" fill="#99613b" opacity="1"/>
+</g>
+</g>
+</g>
+<text x="109" y="26" fill="#904536" font-family="'Baskerville','Georgia','Times New Roman',serif" font-size="10.5" letter-spacing="1.5" font-weight="600">I     /     TAROT</text>
+<text x="108" y="53" fill="#332f39" font-family="'Songti SC','Noto Serif CJK SC','Noto Serif SC','STSong','Source Han Serif SC',serif" font-size="20" letter-spacing="0.7" font-weight="600">塔罗抽牌</text>
+<text x="109" y="79" fill="#615963" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13">按牌位读懂问题的不同侧面</text>
+<g transform="translate(331 52)">
+<path d="M-6 0H7M1 -6L7 0L1 6" stroke="#904536" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<g transform="translate(20 465)">
+<rect x="0" y="2" width="360" height="105" rx="15" fill="#c4b5a3" opacity="0.19"/>
+<rect x="0" y="0" width="360" height="105" rx="15" fill="#fffaf1" stroke="#dfd3bd" stroke-width="0.95"/>
+<rect x="13" y="13" width="79" height="79" rx="12" fill="#dce8e0"/>
+<g transform="translate(52.5 52.5)">
+<g transform="translate(-9 -9)">
+<g transform="rotate(-18)">
+<circle cx="0" cy="0" r="16.5" fill="#467469" stroke="#e8d09a" stroke-width="1.1"/>
+<circle cx="0" cy="0" r="14.2" fill="none" stroke="#e0c183" stroke-width="0.75"/>
+<path d="M0.00 -11.80L0.00 -13.60M2.30 -11.57L2.65 -13.34M4.52 -10.90L5.20 -12.56M6.56 -9.81L7.56 -11.31M8.34 -8.34L9.62 -9.62M9.81 -6.56L11.31 -7.56M10.90 -4.52L12.56 -5.20M11.57 -2.30L13.34 -2.65M11.80 -0.00L13.60 -0.00M11.57 2.30L13.34 2.65M10.90 4.52L12.56 5.20M9.81 6.56L11.31 7.56M8.34 8.34L9.62 9.62M6.56 9.81L7.56 11.31M4.52 10.90L5.20 12.56M2.30 11.57L2.65 13.34M0.00 11.80L0.00 13.60M-2.30 11.57L-2.65 13.34M-4.52 10.90L-5.20 12.56M-6.56 9.81L-7.56 11.31M-8.34 8.34L-9.62 9.62M-9.81 6.56L-11.31 7.56M-10.90 4.52L-12.56 5.20M-11.57 2.30L-13.34 2.65M-11.80 0.00L-13.60 0.00M-11.57 -2.30L-13.34 -2.65M-10.90 -4.52L-12.56 -5.20M-9.81 -6.56L-11.31 -7.56M-8.34 -8.34L-9.62 -9.62M-6.56 -9.81L-7.56 -11.31M-4.52 -10.90L-5.20 -12.56M-2.30 -11.57L-2.65 -13.34" stroke="#f6e0af" stroke-width="0.52" fill="none" opacity="0.9"/>
+<rect x="-4.6" y="-4.6" width="9.2" height="9.2" rx="0.6" fill="#ecdfbc" stroke="#ddbc77" stroke-width="1"/>
+<path d="M-3.7 -8H3.7M-3 -10H3M-3.7 8H3.7M-3 10H3M-8 -3V3M-10 -2.5V2.5M8 -3V3M10 -2.5V2.5" stroke="#e2ca92" stroke-width="0.7" fill="none"/>
+</g>
+</g>
+<g transform="translate(10 -4)">
+<g transform="rotate(15)">
+<circle cx="0" cy="0" r="16.5" fill="#3b685f" stroke="#e8d09a" stroke-width="1.1"/>
+<circle cx="0" cy="0" r="14.2" fill="none" stroke="#e0c183" stroke-width="0.75"/>
+<path d="M0.00 -11.80L0.00 -13.60M2.30 -11.57L2.65 -13.34M4.52 -10.90L5.20 -12.56M6.56 -9.81L7.56 -11.31M8.34 -8.34L9.62 -9.62M9.81 -6.56L11.31 -7.56M10.90 -4.52L12.56 -5.20M11.57 -2.30L13.34 -2.65M11.80 -0.00L13.60 -0.00M11.57 2.30L13.34 2.65M10.90 4.52L12.56 5.20M9.81 6.56L11.31 7.56M8.34 8.34L9.62 9.62M6.56 9.81L7.56 11.31M4.52 10.90L5.20 12.56M2.30 11.57L2.65 13.34M0.00 11.80L0.00 13.60M-2.30 11.57L-2.65 13.34M-4.52 10.90L-5.20 12.56M-6.56 9.81L-7.56 11.31M-8.34 8.34L-9.62 9.62M-9.81 6.56L-11.31 7.56M-10.90 4.52L-12.56 5.20M-11.57 2.30L-13.34 2.65M-11.80 0.00L-13.60 0.00M-11.57 -2.30L-13.34 -2.65M-10.90 -4.52L-12.56 -5.20M-9.81 -6.56L-11.31 -7.56M-8.34 -8.34L-9.62 -9.62M-6.56 -9.81L-7.56 -11.31M-4.52 -10.90L-5.20 -12.56M-2.30 -11.57L-2.65 -13.34" stroke="#f6e0af" stroke-width="0.52" fill="none" opacity="0.9"/>
+<rect x="-4.6" y="-4.6" width="9.2" height="9.2" rx="0.6" fill="#ecdfbc" stroke="#ddbc77" stroke-width="1"/>
+<path d="M-3.7 -8H3.7M-3 -10H3M-3.7 8H3.7M-3 10H3M-8 -3V3M-10 -2.5V2.5M8 -3V3M10 -2.5V2.5" stroke="#e2ca92" stroke-width="0.7" fill="none"/>
+</g>
+</g>
+<g transform="translate(0 12)">
+<g transform="rotate(-8)">
+<circle cx="0" cy="0" r="16.5" fill="#285e55" stroke="#e8d09a" stroke-width="1.1"/>
+<circle cx="0" cy="0" r="14.2" fill="none" stroke="#e0c183" stroke-width="0.75"/>
+<path d="M0.00 -11.80L0.00 -13.60M2.30 -11.57L2.65 -13.34M4.52 -10.90L5.20 -12.56M6.56 -9.81L7.56 -11.31M8.34 -8.34L9.62 -9.62M9.81 -6.56L11.31 -7.56M10.90 -4.52L12.56 -5.20M11.57 -2.30L13.34 -2.65M11.80 -0.00L13.60 -0.00M11.57 2.30L13.34 2.65M10.90 4.52L12.56 5.20M9.81 6.56L11.31 7.56M8.34 8.34L9.62 9.62M6.56 9.81L7.56 11.31M4.52 10.90L5.20 12.56M2.30 11.57L2.65 13.34M0.00 11.80L0.00 13.60M-2.30 11.57L-2.65 13.34M-4.52 10.90L-5.20 12.56M-6.56 9.81L-7.56 11.31M-8.34 8.34L-9.62 9.62M-9.81 6.56L-11.31 7.56M-10.90 4.52L-12.56 5.20M-11.57 2.30L-13.34 2.65M-11.80 0.00L-13.60 0.00M-11.57 -2.30L-13.34 -2.65M-10.90 -4.52L-12.56 -5.20M-9.81 -6.56L-11.31 -7.56M-8.34 -8.34L-9.62 -9.62M-6.56 -9.81L-7.56 -11.31M-4.52 -10.90L-5.20 -12.56M-2.30 -11.57L-2.65 -13.34" stroke="#f6e0af" stroke-width="0.52" fill="none" opacity="0.9"/>
+<rect x="-4.6" y="-4.6" width="9.2" height="9.2" rx="0.6" fill="#ecdfbc" stroke="#ddbc77" stroke-width="1"/>
+<path d="M-3.7 -8H3.7M-3 -10H3M-3.7 8H3.7M-3 10H3M-8 -3V3M-10 -2.5V2.5M8 -3V3M10 -2.5V2.5" stroke="#e2ca92" stroke-width="0.7" fill="none"/>
+</g>
+</g>
+</g>
+<text x="109" y="26" fill="#336259" font-family="'Baskerville','Georgia','Times New Roman',serif" font-size="10.5" letter-spacing="1.5" font-weight="600">II    /     LIU YAO</text>
+<text x="108" y="53" fill="#332f39" font-family="'Songti SC','Noto Serif CJK SC','Noto Serif SC','STSong','Source Han Serif SC',serif" font-size="20" letter-spacing="0.7" font-weight="600">六爻预测</text>
+<text x="109" y="79" fill="#615963" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13">摇三枚铜钱，查看纳甲卦盘</text>
+<g transform="translate(331 52)">
+<path d="M-6 0H7M1 -6L7 0L1 6" stroke="#336259" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<g transform="translate(20 581)">
+<rect x="0" y="2" width="360" height="105" rx="15" fill="#c4b5a3" opacity="0.19"/>
+<rect x="0" y="0" width="360" height="105" rx="15" fill="#fffaf1" stroke="#dfd3bd" stroke-width="0.95"/>
+<rect x="13" y="13" width="79" height="79" rx="12" fill="#e3e5ef"/>
+<g transform="translate(52.5 52.5)">
+<circle cx="0" cy="0" r="30" fill="#333954" stroke="#627494" stroke-width="1.1"/>
+<circle cx="0" cy="0" r="27.5" fill="none" stroke="#c1cae1" stroke-width="0.55"/>
+<path d="M0.00 -23.00L0.00 -27.00M2.62 -24.96L2.82 -26.85M5.22 -24.55L5.61 -26.41M7.76 -23.87L8.34 -25.68M10.21 -22.93L10.98 -24.67M11.50 -19.92L13.50 -23.38M14.75 -20.31L15.87 -21.84M16.80 -18.65L18.07 -20.06M18.65 -16.80L20.06 -18.07M20.31 -14.75L21.84 -15.87M19.92 -11.50L23.38 -13.50M22.93 -10.21L24.67 -10.98M23.87 -7.76L25.68 -8.34M24.55 -5.22L26.41 -5.61M24.96 -2.62L26.85 -2.82M23.00 -0.00L27.00 -0.00M24.96 2.62L26.85 2.82M24.55 5.22L26.41 5.61M23.87 7.76L25.68 8.34M22.93 10.21L24.67 10.98M19.92 11.50L23.38 13.50M20.31 14.75L21.84 15.87M18.65 16.80L20.06 18.07M16.80 18.65L18.07 20.06M14.75 20.31L15.87 21.84M11.50 19.92L13.50 23.38M10.21 22.93L10.98 24.67M7.76 23.87L8.34 25.68M5.22 24.55L5.61 26.41M2.62 24.96L2.82 26.85M0.00 23.00L0.00 27.00M-2.62 24.96L-2.82 26.85M-5.22 24.55L-5.61 26.41M-7.76 23.87L-8.34 25.68M-10.21 22.93L-10.98 24.67M-11.50 19.92L-13.50 23.38M-14.75 20.31L-15.87 21.84M-16.80 18.65L-18.07 20.06M-18.65 16.80L-20.06 18.07M-20.31 14.75L-21.84 15.87M-19.92 11.50L-23.38 13.50M-22.93 10.21L-24.67 10.98M-23.87 7.76L-25.68 8.34M-24.55 5.22L-26.41 5.61M-24.96 2.62L-26.85 2.82M-23.00 0.00L-27.00 0.00M-24.96 -2.62L-26.85 -2.82M-24.55 -5.22L-26.41 -5.61M-23.87 -7.76L-25.68 -8.34M-22.93 -10.21L-24.67 -10.98M-19.92 -11.50L-23.38 -13.50M-20.31 -14.75L-21.84 -15.87M-18.65 -16.80L-20.06 -18.07M-16.80 -18.65L-18.07 -20.06M-14.75 -20.31L-15.87 -21.84M-11.50 -19.92L-13.50 -23.38M-10.21 -22.93L-10.98 -24.67M-7.76 -23.87L-8.34 -25.68M-5.22 -24.55L-5.61 -26.41M-2.62 -24.96L-2.82 -26.85" stroke="#dcdbcf" stroke-width="0.68" fill="none" opacity="0.85"/>
+<circle cx="0" cy="0" r="22" fill="none" stroke="#e4c98f" stroke-width="0.7"/>
+<path d="M0.00 -9.00L0.00 -22.00M4.50 -7.79L11.00 -19.05M7.79 -4.50L19.05 -11.00M9.00 -0.00L22.00 -0.00M7.79 4.50L19.05 11.00M4.50 7.79L11.00 19.05M0.00 9.00L0.00 22.00M-4.50 7.79L-11.00 19.05M-7.79 4.50L-19.05 11.00M-9.00 0.00L-22.00 0.00M-7.79 -4.50L-19.05 -11.00M-4.50 -7.79L-11.00 -19.05" stroke="#dac9a8" stroke-width="0.62" fill="none" opacity="0.8"/>
+<circle cx="0" cy="0" r="9" fill="none" stroke="#debb85" stroke-width="0.85"/>
+<path d="M-19 6L-10 -12 1 -16 12 -7 3 9 -19 6L12 -7" stroke="#ceb88f" stroke-width="0.65" fill="none"/>
+<g transform="translate(0 0)">
+<g transform="scale(0.70)">
+<path d="M0 -10C.9 -2.2 1.6 -1 8 0C1.6 1 .9 2.2 0 10C-.9 2.2 -1.6 1 -8 0C-1.6 -1 -.9 -2.2 0 -10Z" fill="#f4d598" opacity="1"/>
+</g>
+</g>
+<circle cx="-10" cy="-12" r="2.5" fill="#ede2ca"/>
+<circle cx="3" cy="9" r="2.3" fill="#e28b6f"/>
+<circle cx="12" cy="-7" r="2.1" fill="#d6def0"/>
+<g transform="translate(23 -20)">
+<g transform="scale(0.50)">
+<path d="M0 -10C.9 -2.2 1.6 -1 8 0C1.6 1 .9 2.2 0 10C-.9 2.2 -1.6 1 -8 0C-1.6 -1 -.9 -2.2 0 -10Z" fill="#9d713f" opacity="1"/>
+</g>
+</g>
+</g>
+<text x="109" y="26" fill="#505d83" font-family="'Baskerville','Georgia','Times New Roman',serif" font-size="10.5" letter-spacing="1.5" font-weight="600">III   /     QI ZHENG</text>
+<text x="108" y="53" fill="#332f39" font-family="'Songti SC','Noto Serif CJK SC','Noto Serif SC','STSong','Source Han Serif SC',serif" font-size="20" letter-spacing="0.7" font-weight="600">七政四余星盘</text>
+<text x="109" y="79" fill="#615963" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13">从出生时地，排出本命星盘</text>
+<g transform="translate(331 52)">
+<path d="M-6 0H7M1 -6L7 0L1 6" stroke="#505d83" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<g transform="translate(25 732)">
+<circle cx="10" cy="0" r="8.6" fill="none" stroke="#7b664b" stroke-width="1.4"/>
+<path d="M10 -5V0L14 2M1 -7L1 -2 6 -2" stroke="#7b664b" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="5" fill="#726455" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13">上次使用</text>
+<text x="350" y="5" fill="#3a5b52" font-family="'Songti SC','Noto Serif CJK SC','Noto Serif SC','STSong','Source Han Serif SC',serif" font-size="14" letter-spacing="0.5" text-anchor="end" font-weight="600">六爻预测</text>
+</g>
+<rect x="0" y="782" width="400" height="84" fill="#191b31"/>
+<path d="M0 782.5H400" stroke="#aa8f67" stroke-width="0.8" fill="none"/>
+<rect x="136" y="851" width="128" height="4" rx="2" fill="#f3e8d6" opacity="0.85"/>
+<path d="M28 783H60" stroke="#f6d595" stroke-width="2.1" fill="none" stroke-linecap="round"/>
+<g transform="translate(44 806)" fill="none" stroke="#f6d595" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<use xlink:href="#nav-atlas"/>
+</g>
+<text x="44" y="835" fill="#f6d595" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12" letter-spacing="0.7" text-anchor="middle" font-weight="500">首页</text>
+<g transform="translate(122 806)" fill="none" stroke="#c6c5d2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<use xlink:href="#nav-tarot"/>
+</g>
+<text x="122" y="835" fill="#c6c5d2" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12" letter-spacing="0.7" text-anchor="middle" font-weight="500">塔罗</text>
+<g transform="translate(200 806)" fill="none" stroke="#c6c5d2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<use xlink:href="#nav-hex"/>
+</g>
+<text x="200" y="835" fill="#c6c5d2" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12" letter-spacing="0.7" text-anchor="middle" font-weight="500">六爻</text>
+<g transform="translate(278 806)" fill="none" stroke="#c6c5d2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<use xlink:href="#nav-chart"/>
+</g>
+<text x="278" y="835" fill="#c6c5d2" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12" letter-spacing="0.7" text-anchor="middle" font-weight="500">星盘</text>
+<g transform="translate(356 806)" fill="none" stroke="#c6c5d2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<use xlink:href="#nav-settings"/>
+</g>
+<text x="356" y="835" fill="#c6c5d2" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12" letter-spacing="0.7" text-anchor="middle" font-weight="500">设置</text>
+</g>
+</g>
+<path d="M950 254H986" stroke="#bf9b62" stroke-width="0.75" fill="none"/>
+<g transform="translate(950 254)">
+<path d="M0 -3.5L2.35 0 0 3.5 -2.35 0Z" fill="#e5c78c" opacity="1"/>
+</g>
+<text x="1005" y="258" fill="#e5d2ad" font-family="Georgia,serif" font-size="11" letter-spacing="3">01 / THE ENTRY</text>
+
+
+<text x="1005" y="302" fill="#f3ecdf" font-family="'Noto Serif SC','Songti SC',serif" font-size="18">一眼入夜</text>
+<text x="1005" y="328" fill="#aaa8b5" font-family="'Noto Sans SC','PingFang SC',sans-serif" font-size="12">深色天幕负责营造氛围；暖纸卡片</text><text x="1005" y="348" fill="#aaa8b5" font-family="'Noto Sans SC','PingFang SC',sans-serif" font-size="12">承载阅读与选择，不让信息漂浮。</text>
+
+<text x="1005" y="459" fill="#f3ecdf" font-family="'Noto Serif SC','Songti SC',serif" font-size="18">术数各有识别</text>
+<text x="1005" y="485" fill="#aaa8b5" font-family="'Noto Sans SC','PingFang SC',sans-serif" font-size="12">塔罗赤陶、六爻松青、星盘蓝银；</text><text x="1005" y="505" fill="#aaa8b5" font-family="'Noto Sans SC','PingFang SC',sans-serif" font-size="12">色彩只作线索，不取代标题与图形。</text>
+
+<text x="1005" y="670" fill="#f3ecdf" font-family="'Noto Serif SC','Songti SC',serif" font-size="18">随时切换术数</text>
+<text x="1005" y="696" fill="#aaa8b5" font-family="'Noto Sans SC','PingFang SC',sans-serif" font-size="12">底栏可直达各工作区，首页只记住</text><text x="1005" y="716" fill="#aaa8b5" font-family="'Noto Sans SC','PingFang SC',sans-serif" font-size="12">上次使用的术数，不混合个人记录。</text>
+<rect x="1005" y="794" width="325" height="154" rx="20" fill="#202230" stroke="#47404a"/>
+<text x="1031" y="830" fill="#d9c49b" font-family="Georgia,serif" font-size="10" letter-spacing="2.6">ART DIRECTION</text>
+<text x="1031" y="862" fill="#f3ecdf" font-family="'Noto Serif SC','Songti SC',serif" font-size="17">星象典藏</text>
+<circle cx="1043" cy="900" r="8" fill="#171827" stroke="#aaa9b3"/><circle cx="1074" cy="900" r="8" fill="#f2ece1"/><circle cx="1105" cy="900" r="8" fill="#d3b981"/><circle cx="1136" cy="900" r="8" fill="#b9675e"/>
+<text x="1031" y="930" fill="#aaa8b5" font-family="'Noto Sans SC','PingFang SC',sans-serif" font-size="10">靛紫夜幕 · 羊皮纸 · 香槟金 · 朱砂</text>
+<text x="86" y="1082" fill="#777887" font-family="'Noto Sans SC','PingFang SC',sans-serif" font-size="11" letter-spacing="1">CONCEPT BOARD · 400 × 866 MOBILE STUDY · SVG VECTOR</text>
+</svg>

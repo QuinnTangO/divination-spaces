@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 164 400 80" preserveAspectRatio="none"><path d="M0 183L19 178 46 185 73 174 97 182 123 179 161 189 193 182 218 174 242 180 271 169 300 179 329 166 368 175 400 164V241H0Z" fill="#444260" />
+<path d="M0 195L31 186 63 193 84 185 115 196 146 193 173 199 216 182 241 192 272 178 300 186 329 175 350 180 372 172 400 179V246H0Z" fill="#34334e" />
+<path d="M0 206L30 196 71 202 90 194 115 201 155 199 178 202 200 193 219 190 244 198 277 190 306 197 351 182 371 193 400 187V246H0Z" fill="#23243b" />
+<path d="M0 183L19 178 46 185 73 174 97 182 123 179 161 189 193 182 218 174 242 180 271 169 300 179 329 166 368 175 400 164M0 195L31 186 63 193 84 185 115 196 146 193 173 199 216 182 241 192 272 178 300 186 329 175 350 180 372 172 400 179" stroke="#d9b892" stroke-width="0.56" fill="none" opacity="0.72" />
+<path d="M21 167H80M183 167H209M211 160H233M315 147H367M322 152H381" stroke="#e7cc90" stroke-width="0.6" fill="none" opacity="0.63" />
+<g transform="translate(73 174)">
+<path d="M0 0L-12 12M3 1L-6 9M7 3L2 8M12 4L6 9" stroke="#d9b892" stroke-width="0.52" fill="none" opacity="0.65" />
+</g>
+<g transform="translate(218 174)">
+<path d="M0 0L-12 12M3 1L-6 9M7 3L2 8M12 4L6 9" stroke="#d9b892" stroke-width="0.52" fill="none" opacity="0.65" />
+</g>
+<g transform="translate(271 169)">
+<path d="M0 0L-12 12M3 1L-6 9M7 3L2 8M12 4L6 9" stroke="#d9b892" stroke-width="0.52" fill="none" opacity="0.65" />
+</g>
+<g transform="translate(329 166)">
+<path d="M0 0L-12 12M3 1L-6 9M7 3L2 8M12 4L6 9" stroke="#d9b892" stroke-width="0.52" fill="none" opacity="0.65" />
+</g>
+<g transform="translate(372 172)">
+<path d="M0 0L-12 12M3 1L-6 9M7 3L2 8M12 4L6 9" stroke="#d9b892" stroke-width="0.52" fill="none" opacity="0.65" />
+</g>
+</svg>

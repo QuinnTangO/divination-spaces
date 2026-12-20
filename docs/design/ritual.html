@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>星象典藏 · 塔罗抽牌动效样稿</title>
+<link rel="preload" as="image" href="back.svg"><link rel="preload" as="image" href="faces.svg">
+<style>
+*{box-sizing:border-box}body,h1,h2,p{margin:0}body{background:#101221;color:#f7ecdb;font:15px/1.5 "PingFang SC","Microsoft Yahei",sans-serif;--gold:#f2d098;--book:"Songti SC","STSong",serif}
+body{display:grid;place-items:center;min-height:100svh}main{isolation:isolate;overflow:hidden;position:relative;width:min(100vw,470px);min-height:min(100svh,910px);padding:15px 0 max(20px,env(safe-area-inset-bottom));text-align:center;background:radial-gradient(ellipse at 47% 46%,#78444e57,transparent 45%),linear-gradient(152deg,#141831,#26213d 53%,#362238);display:flex;flex-direction:column;justify-content:center}
+main:before{position:absolute;content:'';inset:0;z-index:-1;background-image:radial-gradient(circle at 20px 11px,#f2d098 0.65px,transparent 1px),radial-gradient(circle at 60px 31px,#fff3ee 0.55px,transparent 1px),radial-gradient(circle at 48px 64px,#dcad84 0.9px,transparent 1.2px);background-size:85px 117px,77px 73px,131px 123px;opacity:.57}
+button{border:none;font:inherit;cursor:pointer;background:transparent;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible{outline:2px solid #f2d098;outline-offset:4px}button:disabled{cursor:default}a{color:inherit;text-decoration:none}
+header{display:grid;grid-template-columns:50px 1fr 50px;align-items:center;margin:0 18px;position:relative;font:600 17px var(--book);letter-spacing:2px}header a,header button{height:45px;display:grid;place-items:center;color:var(--gold)}header svg{height:21px;width:21px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}header svg path{vector-effect:non-scaling-stroke}
+.ornament{margin:0 8%;display:flex;align-items:center;gap:12px;justify-content:center;font-size:13px;color:var(--gold)}.ornament:before,.ornament:after{content:'';display:block;height:1px;background:#dec49945;flex:1}
+h1{font:600 clamp(22px,6.3vw,27px)/1.55 var(--book);letter-spacing:.06em;margin:clamp(6px,2.5vh,22px) 6px 5px}.sub{font-size:14px;color:#d6cacc;letter-spacing:.06em}
+#stage{margin:0 auto;position:relative;isolation:isolate;width:min(100%,49svh);min-width:min(320px,100%);aspect-ratio:1;perspective:1150px;container-type:inline-size}
+#stage:before{content:'';position:absolute;inset:-6%;background:url('orbit.svg') center/contain no-repeat;animation:turn 85s linear infinite;pointer-events:none}
+#stage:after{content:'';position:absolute;inset:12%;background:radial-gradient(closest-side,#e1a56f42,transparent);z-index:-1;animation:breathe 3.4s ease-in-out infinite;pointer-events:none}
+.card{width:27.9%;height:auto;aspect-ratio:114/196;position:absolute;inset:50% auto auto 50%;margin:-24% 0 0 -13.95%;padding:0;transform-style:preserve-3d;will-change:transform;filter:none;outline-offset:2px;isolation:auto;transform:translate3d(var(--x),var(--y),0) rotateZ(var(--angle)) scale(var(--s))}
+.card:focus-visible{border-radius:8px}.back,.face{position:absolute;inset:0;display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:7.5%/4.3%;box-shadow:0 1px #f0c291,0 3px #682e40,0 4px #c9885c,0 11px 15px #100c21a0;overflow:hidden}
+.back{background:#5a263b url('back.svg') center/cover no-repeat}.face{background:#f2dfb4 url('faces.svg') var(--pos) 50% / 400% 100% no-repeat;transform:rotateY(180deg)}
+.back:after,.face:after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#fff7cc48 44%,#fff4b962 48%,transparent 65%);transform:translateX(-150%)}
+[data-state=shuffle] .back:after,[data-state=reveal] .face:after{animation:shine 1.1s cubic-bezier(.26,.62,.42,.98) var(--glint) both}
+[data-state=pick] .card:not(:disabled){cursor:pointer;transition:filter .2s}.card:not(:disabled):hover{filter:brightness(1.18)}
+.spark{position:absolute;left:50%;top:50%;width:7px;height:10px;background:#ffe5b7;clip-path:polygon(50% 0,62% 39%,100% 50%,62% 61%,50% 100%,38% 61%,0 50%,38% 39%);opacity:.82;animation:glimmer 2s ease-in-out infinite alternate;pointer-events:none}
+#stage .index{position:absolute;background:#f1d391;color:#442435;font:600 12px/23px Georgia;width:23px;height:23px;border-radius:50%;right:-5px;top:-7px;z-index:2;box-shadow:0 0 0 2px #702a3e} .index:empty{display:none}
+#stage .position{position:absolute;left:-15%;right:-15%;top:103%;color:#ffe6b7;font-size:4.2cqw;white-space:nowrap;font-family:var(--book);font-weight:600;transform:rotateY(180deg);backface-visibility:hidden}
+.status{position:relative;padding-top:6px}h2{font:600 23px/1.4 var(--book);letter-spacing:.11em;color:#ffe8c2}#note{font-size:14px;line-height:1.6;color:#e1d0d3;margin:7px 0 0}
+#steps{list-style:none;width:90%;max-width:395px;margin:clamp(15px,3vh,26px) auto 0;display:flex;justify-content:space-between;padding:0;position:relative;font-size:13px;color:#c5b5c7}#steps:before,#steps:after{content:'';height:1px;background:#c9b5c260;position:absolute;top:6px;left:12.5%;right:12.5%}#steps:after{background:#edc07e;width:var(--progress,0);right:auto;transition:width .6s ease}
+li{width:25%;display:grid;place-items:center;gap:10px}li:before{content:'';display:block;width:8px;height:8px;border-radius:50%;margin:2px 0;background:#30233d;box-shadow:0 0 0 2px #30233d;z-index:1;border:1px solid #c9afbe}li[aria-current]{color:var(--gold);font-weight:600}li[aria-current]:before{background:var(--gold);box-shadow:0 0 0 3px #30233d,0 0 0 4px #c29860;transform:rotate(45deg);border-radius:1px;border-color:#edc78d}
+#action{border:1px solid #dcb981;border-radius:28px;min-width:182px;min-height:49px;padding:0 24px;margin:clamp(15px,3.3vh,30px) auto 0;letter-spacing:.08em;color:#f8e3b6;background:#ffe3be09;transition:background .22s}#action:disabled{opacity:.65;border-color:#b09375}#action:not(:disabled):hover{background:#f1d3911f}.caption{margin:11px auto 0;color:#c5b6c8;font-size:12px;letter-spacing:.04em}
+@keyframes turn{to{transform:rotate(360deg)}}@keyframes shine{to{transform:translateX(150%)}}@keyframes breathe{50%{opacity:.48}}@keyframes glimmer{from{opacity:.1;scale:.55}to{opacity:1;scale:1.13}}
+@media(min-width:540px){main{margin:28px auto;border-radius:30px;border:1px solid #a5865b75;box-shadow:0 32px 90px #05081895}}
+@media(max-height:700px){main{padding:6px 0 12px}#stage{min-width:min(300px,100%);width:min(100%,46svh)} h1{font-size:20px;margin:2px auto} h2{font-size:20px}#steps,#action{margin-top:12px} #note,.caption{margin-top:4px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main data-state="shuffle">
+ <header><a href="index.html" aria-label="返回三屏设计稿"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></a><span>塔罗抽牌</span><button id="restart" aria-label="从头重播"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 3 8M3 4v7h7"/></svg></button></header>
+ <div class="ornament" aria-hidden="true">✦</div>
+ <h1>这段旅程，何处转向？</h1>
+ <p class="sub">三张 ＋ 方向牌　/　综合</p>
+ <div id="stage" role="group" aria-label="四张示例牌，按任意顺序点选"></div>
+ <div class="status" aria-live="polite"><h2 id="phase"></h2><p id="note"></p></div>
+ <ol id="steps" aria-label="抽牌进度"><li>洗牌</li><li>聚拢</li><li>发牌</li><li>揭晓</li></ol>
+ <button id="action">跳过动效</button>
+ <p class="caption">动效样稿 · 四张示例牌，不生成解读</p>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const main = $('main'), stage = $('#stage'), steps = $('#steps'), action = $('#action');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const names = ['星星','月亮','太阳','世界'];
+const positions = ['第一张','第二张','第三张','方向牌'];
+const fan = [[-98,2,-21,.86],[94,1,21,.86],[-38,-16,-9,.96],[31,-12,9,1]];
+const stack = i => [(i-1.5)*1.6, 2-i, (i-1.5)*1.4, 1];
+const slots = [[-104,-47,0,.74],[0,-49,0,.74],[104,-47,0,.74],[0,53,0,.74]];
+const transform = ([x,y,a,s], flip=0) => 'translate3d('+x+'%,'+y+'%,0) rotateZ('+a+'deg) scale('+s+') rotateY('+flip+'deg)';
+let generation=0, picked=[], phase, fast;
+const deck = fan.map(([x,y,a,s], i) => {
+ const b=document.createElement('button');b.className='card';b.type='button';
+ b.innerHTML='<span class="back"></span><span class="face"></span><span class="index"></span><span class="position"></span>';
+ b.style.setProperty('--pos',i*100/3+'%');b.style.setProperty('--glint',(180+i*115)+'ms');stage.append(b);
+ b.onclick=()=>pick(i);return b;
+});
+for(let i=0;i<19;i++){
+ const t=i*2.4,r=33+(i*31%16),s=document.createElement('span');s.className='spark';s.setAttribute('aria-hidden','true');
+ s.style.cssText='left:'+(50+r*Math.cos(t))+'%;top:'+(50+r*Math.sin(t))+'%;animation-delay:'+(-i*.3)+'s';stage.prepend(s);
+}
+function setPhase(key,step,title,note,button,disabled=false){
+ phase=key;main.dataset.state=key;$('#phase').textContent=title;$('#note').textContent=note;
+ action.textContent=button;action.disabled=disabled;steps.style.setProperty('--progress',step*25+'%');
+ Array.from(steps.children).forEach((el,i)=>{if(i===step) el.setAttribute('aria-current','step');else el.removeAttribute('aria-current')});
+}
+function cancel(){generation++;stage.getAnimations({subtree:true}).forEach(anim=>{if(anim instanceof CSSAnimation)return;anim.cancel()});}
+async function move(card, frames, duration, delay=0){
+ const end=frames.at(-1);card.style.transform=end;
+ if(fast)return;
+ const anim=card.animate(frames.map(transform=>({transform})),{duration,delay,easing:'cubic-bezier(.25,.74,.24,1)',fill:'backwards'});
+ await anim.finished.catch(()=>{});
+}
+async function play(){
+ cancel();const run=generation;fast=motion.matches;picked=[];
+ setPhase('shuffle',0,'正在洗牌','静想你的问题，稍后亲手选牌。','跳过动效');
+ deck.forEach((card,i)=>{card.disabled=true;card.style.zIndex=i+1;card.setAttribute('aria-label','第 '+(i+1)+' 张盖牌');card.querySelector('.index').textContent='';card.querySelector('.position').textContent='';});
+ await Promise.all(deck.map((card,i)=>{
+   const [x,y,a,s]=fan[i];
+   return move(card,[transform(stack(i)),transform(fan[i]),transform([x*.72,y-12,a*.62,s]),transform([x,y+1,a,s]),transform([x*.92,y-2,a*.94,s])],2150,i*90);
+ }));
+ if(run!==generation)return;
+ setPhase('gather',1,'牌背聚拢','牌序已定，准备选牌。','跳过动效');
+ await Promise.all(deck.map((card,i)=>move(card,[card.style.transform,transform(stack(i))],640,45*i)));
+ if(run!==generation)return;
+ await choose();
+}
+async function choose(){
+ const run=generation;
+ setPhase('pick',1,'按直觉选 4 张牌','点选顺序决定牌位，最后一张是方向牌。','已选 0 / 4',true);
+ await Promise.all(deck.map((card,i)=>move(card,[card.style.transform,transform([(i-1.5)*82,0,0,.76])],430,i*55)));
+ if(run!==generation)return;
+ deck.forEach(card=>card.disabled=false);
+}
+function pick(i){
+ if(phase!=='pick'||picked.includes(i)||picked.length===4)return;
+ const card=deck[i];picked.push(i);card.disabled=true;card.querySelector('.index').textContent=picked.length;
+ card.setAttribute('aria-label','已选第 '+picked.length+' 张');
+ move(card,[card.style.transform,transform([(i-1.5)*82,-12,0,.76])],220);
+ action.textContent='已选 '+picked.length+' / 4';
+ if(picked.length===4)deal();
+}
+async function deal(){
+ cancel();const run=generation;
+ setPhase('deal',2,'依序发牌','前三张依次落位，方向牌置于下方。','直接揭晓');
+ await Promise.all(picked.map((id,i)=>{
+  const card=deck[id];card.style.zIndex=i+1;card.querySelector('.index').textContent='';
+  return move(card,[card.style.transform,transform(stack(i)),transform(slots[i])],760,i*160);
+ }));
+ if(run!==generation)return;
+ setPhase('reveal',3,'翻开牌面','依照你选定的顺序，逐一揭晓。','直接揭晓');
+ await Promise.all(picked.map((id,i)=>{
+  const card=deck[id];card.querySelector('.position').textContent=positions[i];card.style.setProperty('--glint',(i*320+350)+'ms');
+  const [x,y,a,s]=slots[i];
+  return move(card,[transform(slots[i]),transform([x,y-4,a,s*1.06],85),transform(slots[i],180)],700,i*320);
+ }));
+ if(run===generation)finish();
+}
+function finish(){
+ cancel();picked.forEach((id,i)=>{
+  const card=deck[id];card.style.transform=transform(slots[i],180);card.setAttribute('aria-label',positions[i]+' · '+names[id]);card.querySelector('.position').textContent=positions[i];
+ });
+ setPhase('done',3,'牌面已揭晓','方向牌 · '+names[picked[3]],'重新体验');
+}
+action.onclick=()=>{if(phase==='done')play();else if(phase==='shuffle'||phase==='gather'){cancel();fast=true;choose()}else if(phase==='reveal'||phase==='deal')finish()};
+$('#restart').onclick=play;
+motion.addEventListener('change',()=>{if(!motion.matches)return;fast=true;if(phase==='deal'||phase==='reveal')finish();else if(phase!=='done'&&phase!=='pick'){cancel();choose()}});
+play();
+</script>
+</body>
+</html>

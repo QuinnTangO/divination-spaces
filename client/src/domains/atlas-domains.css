@@ -1,0 +1,413 @@
+/* ============================================================
+   星象典藏 · 三域统一视觉层
+   午夜靛紫 / 暖纸白 / 香槟金 / 朱砂；塔罗酒红、六爻松青、星盘蓝银。
+   旧版浅紫粉样式只作为结构基线，这里统一覆盖为典藏皮肤。
+   ============================================================ */
+:root {
+  --night: #151729;
+  --night-soft: #24233c;
+  --night-deep: #0d0f1d;
+  --paper: #f8f2e6;
+  --paper-warm: #efe5d3;
+  --paper-raised: #fffaf0;
+  --gilt: #e3c18d;
+  --gilt-deep: #b68a52;
+  --gilt-pale: #f3dfba;
+  --cinnabar: #a74b39;
+  --cinnabar-deep: #87362d;
+  --ink: #332e33;
+  --ink-strong: #211f26;
+  --muted: #7d6f60;
+  --muted-soft: #a29483;
+  --hairline: #ddcfb8;
+  --hairline-soft: #ece2d1;
+  --book: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "Source Han Serif", serif;
+  --roman: Baskerville, "Times New Roman", Georgia, serif;
+}
+
+.space-panel {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(900px 480px at 86% -8%, rgba(227, 193, 141, 0.16), transparent 62%),
+    radial-gradient(740px 520px at -12% 28%, rgba(113, 93, 126, 0.09), transparent 58%),
+    linear-gradient(150deg, #fbf7ef 0%, #f3ecdf 52%, #f8f2e6 100%);
+  background-attachment: fixed;
+}
+.panel-tarot {
+  --accent: #8e3c34;
+  --accent-2: #b05a43;
+  --accent-soft: #f2e0d5;
+  --accent-ink: #7a2f2a;
+  --domain-tint: rgba(142, 60, 52, 0.07);
+  background:
+    radial-gradient(860px 500px at 88% -6%, rgba(166, 70, 53, 0.12), transparent 60%),
+    radial-gradient(720px 520px at -8% 32%, rgba(88, 66, 98, 0.10), transparent 62%),
+    linear-gradient(155deg, #fbf6ec 0%, #f5ecdf 45%, #f8f0e5 100%);
+}
+.panel-liuyao {
+  --accent: #2e5b50;
+  --accent-2: #4c7768;
+  --accent-soft: #e4ece4;
+  --accent-ink: #24473f;
+  --domain-tint: rgba(46, 91, 80, 0.07);
+  --text: var(--ink);
+  --dim: var(--muted);
+  --surface: rgba(255, 250, 240, 0.92);
+  --border: var(--hairline);
+}
+.panel-qizheng {
+  --accent: #4b5b86;
+  --accent-2: #7a87ad;
+  --accent-soft: #e6e9f2;
+  --accent-ink: #35446c;
+  --domain-tint: rgba(75, 91, 134, 0.08);
+}
+
+/* 六爻旧版整页紫色渐变：保留结构，换为典藏夜景 + 纸面。 */
+.panel-liuyao > div[style*="linear-gradient"] {
+  background:
+    radial-gradient(880px 440px at 78% -10%, rgba(60, 98, 86, 0.42), transparent 62%),
+    radial-gradient(700px 460px at 6% 20%, rgba(88, 75, 112, 0.34), transparent 62%),
+    linear-gradient(178deg, #1b2032 0%, #2a3244 18%, #485055 34%, #cbbda7 52%, #f4ecdf 72%, #f8f2e6 100%) !important;
+}
+.panel-qizheng > div {
+  background: transparent;
+}
+
+/* ---------- 通用组件 ---------- */
+.soft-card {
+  background: linear-gradient(160deg, rgba(255, 252, 246, 0.97), rgba(248, 241, 228, 0.94)) !important;
+  border: 1px solid rgba(199, 178, 147, 0.62) !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 12px 30px rgba(74, 55, 35, 0.10) !important;
+  backdrop-filter: blur(8px);
+}
+.card, .card-gold {
+  background: linear-gradient(158deg, #fffdf7, #f7efdf) !important;
+  border: 1px solid rgba(196, 170, 128, 0.65) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 1px 0 #fff inset, 0 16px 38px rgba(70, 54, 36, 0.14) !important;
+}
+.card-gold::before, .card-gold::after { border-color: rgba(182, 138, 82, 0.72) !important; }
+.grad-btn {
+  background: linear-gradient(135deg, var(--accent, #8e3c34) 0%, var(--accent-2, #b05a43) 58%, #c9915c 100%) !important;
+  color: #fff8e9 !important;
+  box-shadow: 0 12px 26px color-mix(in srgb, var(--accent, #8e3c34) 32%, transparent), inset 0 1px 0 rgba(255, 246, 220, 0.38) !important;
+  border: 1px solid rgba(255, 238, 204, 0.32);
+}
+.grad-btn:active { transform: translateY(1px); }
+.grad {
+  background: linear-gradient(135deg, var(--accent, #2e5b50), var(--accent-2, #4c7768)) !important;
+  color: #fff8e9 !important;
+}
+.grad-text {
+  background: linear-gradient(100deg, var(--accent, #8e3c34), var(--accent-2, #b05a43) 55%, var(--gilt-deep)) !important;
+  -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important;
+}
+.chip-on {
+  background: linear-gradient(135deg, var(--accent, #8e3c34), var(--accent-2, #b05a43)) !important;
+  color: #fff8e9 !important;
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--accent, #8e3c34) 28%, transparent) !important;
+}
+.field {
+  background: rgba(255, 253, 247, 0.94) !important;
+  border: 1px solid var(--hairline) !important;
+  border-radius: 12px !important;
+  color: var(--ink) !important;
+  padding: 10px 13px;
+}
+.field:focus { border-color: var(--gilt-deep) !important; box-shadow: 0 0 0 3px rgba(182, 138, 82, 0.13); }
+.row-hl { background: linear-gradient(90deg, rgba(228, 236, 228, 0.95), rgba(247, 237, 220, 0.95)) !important; outline-color: rgba(46, 91, 80, 0.42) !important; }
+.title-gold {
+  background: linear-gradient(180deg, #28453f 12%, #42685b 52%, #a77a3f 100%) !important;
+  -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important;
+  filter: drop-shadow(0 1px 0 rgba(255, 248, 230, 0.85)) !important;
+}
+.serif { font-family: var(--book); }
+body .space-panel h1, body .space-panel h2, body .space-panel h3 { letter-spacing: 0.02em; }
+
+/* ---------- 塔罗：旧粉紫 → 酒红暖纸 ---------- */
+.panel-tarot [class*="text-[#5b2a72]"], .panel-tarot [class*="text-[#4a2b5c]"],
+.panel-tarot [class*="text-[#5b4370]"], .panel-tarot [class*="text-[#6d4a86]"] { color: var(--ink-strong) !important; }
+.panel-tarot [class*="text-[#d14d8a]"], .panel-tarot [class*="text-[#b0528f]"],
+.panel-tarot [class*="text-[#f0568f]"], .panel-tarot [class*="text-[#e5639e]"],
+.panel-tarot [class*="text-[#c2437f]"] { color: var(--accent-ink) !important; }
+.panel-tarot [class*="text-[#9a7fae]"], .panel-tarot [class*="text-[#b79cc9]"],
+.panel-tarot [class*="text-[#c4a8d4]"], .panel-tarot [class*="text-[#b07cc6]"],
+.panel-tarot [class*="text-[#8a6a9e]"] { color: var(--muted) !important; }
+.panel-tarot [class*="text-[#7c4dff]"], .panel-tarot [class*="text-[#8b5cf6]"] { color: #5d5674 !important; }
+.panel-tarot [class*="text-[#b8860b]"] { color: var(--gilt-deep) !important; }
+.panel-tarot [class*="bg-[#fdf0f7]"], .panel-tarot [class*="bg-[#fff0f7]"],
+.panel-tarot [class*="bg-[#fdeef6]"], .panel-tarot [class*="bg-[#fdf4fb]"] { background-color: #f6ece0 !important; }
+.panel-tarot [class*="bg-[#f1eaff]"], .panel-tarot [class*="bg-[#e9d5ff]"] { background-color: #ece8ea !important; }
+.panel-tarot [class*="bg-[#fff3d6]"] { background-color: #f6ead0 !important; }
+.panel-tarot [class*="border-[#f0dcf2]"], .panel-tarot [class*="border-[#e9c8e2]"] { border-color: var(--hairline) !important; }
+.panel-tarot [class*="ring-[#f0568f]"] { --tw-ring-color: var(--accent) !important; }
+.panel-tarot [class*="ring-[#e9c46a]"] { --tw-ring-color: var(--gilt-deep) !important; }
+.panel-tarot [class*="placeholder:text-[#c4a8d4]"]::placeholder { color: #b8aa96 !important; }
+.panel-tarot .card-back {
+  background:
+    radial-gradient(circle at 50% 38%, rgba(255, 226, 175, 0.24), transparent 55%),
+    linear-gradient(155deg, #7c3340 0%, #5c2436 44%, #3d1b2b 100%) !important;
+  border: 1px solid #e7c48c !important;
+  box-shadow: inset 0 0 0 4px rgba(244, 213, 163, 0.14), inset 0 0 0 6px rgba(216, 173, 112, 0.45), 0 14px 28px rgba(39, 17, 30, 0.38) !important;
+}
+.panel-tarot .card-face {
+  border: 1px solid #cfa86d !important;
+  box-shadow: inset 0 0 0 4px rgba(255, 251, 239, 0.55), inset 0 0 0 6px rgba(184, 141, 82, 0.38), 0 12px 26px rgba(70, 50, 32, 0.20) !important;
+}
+.panel-tarot .card-face [class*="text-[#8b5cf6]"] { color: var(--gilt-deep) !important; }
+.panel-tarot .card-face [class*="text-[#e5639e]"] { color: var(--cinnabar) !important; }
+.panel-tarot .card-face [class*="text-[#4a2b5c]"] { color: #3a2f2b !important; }
+.panel-tarot .card-face [class*="text-[#9a7fae]"] { color: #8f7e69 !important; }
+
+/* 塔罗页头：把粉色标题区改为夜色门楣 */
+.panel-tarot .rise-in > header { position: relative; }
+.panel-tarot .rise-in > header::before {
+  content: ""; position: absolute; inset: -14px -20px 0; z-index: -1;
+  background: linear-gradient(160deg, #191b31, #2a2338 62%, #392535);
+  border-bottom: 1px solid rgba(227, 193, 141, 0.35);
+  border-radius: 0 0 28px 28px;
+}
+.panel-tarot .rise-in > header [class*="text-[#5b2a72]"] { color: #f8e9cf !important; }
+.panel-tarot .rise-in > header [class*="text-[#b07cc6]"] { color: #cdb8ae !important; }
+.panel-tarot .rise-in > header .soft-card { background: rgba(255, 247, 232, 0.10) !important; border-color: rgba(227, 193, 141, 0.35) !important; box-shadow: none !important; }
+.panel-tarot .rise-in > header > div > div:first-child > div:first-child { background: transparent !important; box-shadow: none !important; color: var(--gilt); }
+
+/* ---------- 六爻：紫色 → 松青 / 暖纸 ---------- */
+.panel-liuyao [class*="text-[#6d4fc4]"], .panel-liuyao [class*="text-[#43297a]"],
+.panel-liuyao [class*="text-[#4a3577]"], .panel-liuyao [class*="text-[#5b4396]"],
+.panel-liuyao [class*="text-[#4c3485]"] { color: #27483f !important; }
+.panel-liuyao [class*="text-[#c05a9e]"], .panel-liuyao [class*="text-[#b03a6e]"],
+.panel-liuyao [class*="text-[#d14d8a]"] { color: var(--cinnabar) !important; }
+.panel-liuyao [class*="text-[#8a76b8]"], .panel-liuyao [class*="text-[#a58cc9]"],
+.panel-liuyao [class*="text-[#b18fc9]"] { color: #8c7f6d !important; }
+.panel-liuyao [class*="bg-[#f3eafd]"], .panel-liuyao [class*="bg-[#f0e6ff]"],
+.panel-liuyao [class*="bg-[#efe4ff]"], .panel-liuyao [class*="bg-[#f6efff]"],
+.panel-liuyao [class*="bg-[#faf6ff]"], .panel-liuyao [class*="bg-[#f7eefb]"] { background-color: #eee9dd !important; }
+.panel-liuyao [class*="bg-[#fde7f1]"], .panel-liuyao [class*="bg-[#fdf0f6]"] { background-color: #f3e4d8 !important; }
+.panel-liuyao [class*="border-[#d9c8f5]"], .panel-liuyao [class*="border-[#e3d5f7]"],
+.panel-liuyao [class*="ring-[#e3d5f7]"] { border-color: var(--hairline) !important; --tw-ring-color: var(--hairline) !important; }
+.panel-liuyao .card, .panel-liuyao .soft-card { background: linear-gradient(160deg, #fffdf7, #f6eddc) !important; }
+.panel-liuyao .title-gold { background: linear-gradient(180deg, #f4dfb8 0%, #e8c98f 46%, #c79a55 100%) !important; -webkit-background-clip: text !important; background-clip: text !important; filter: drop-shadow(0 2px 6px rgba(8, 10, 20, 0.4)); }
+.panel-liuyao header [class*="text-[#4c3485]"] { color: #e5cfaa !important; }
+.panel-liuyao header h1 { text-shadow: 0 2px 18px rgba(8, 10, 18, 0.4); }
+.panel-liuyao .grad { background: linear-gradient(135deg, #2e5b50, #4c7768) !important; }
+.panel-liuyao .btn-glow { animation: none !important; box-shadow: 0 10px 26px rgba(21, 43, 37, 0.28) !important; }
+.panel-liuyao .card-gold { border-color: rgba(190, 154, 97, 0.55) !important; }
+.panel-liuyao .coin-float, .panel-liuyao .coin-flipping { filter: drop-shadow(0 8px 18px rgba(92, 60, 20, 0.32)); }
+
+/* ---------- 星盘：紫粉 → 蓝银 / 暖纸 ---------- */
+.panel-qizheng [class*="text-[#6d28d9]"], .panel-qizheng [class*="text-[#4a2b5c]"],
+.panel-qizheng [class*="text-[#6d4fc4]"] { color: #2d3855 !important; }
+.panel-qizheng [class*="text-[#c026d3]"], .panel-qizheng [class*="text-[#d946ef]"] { color: #59688f !important; }
+.panel-qizheng [class*="text-[#9a7fae]"], .panel-qizheng [class*="text-[#7c5c9e]"],
+.panel-qizheng [class*="text-[#b18fc9]"], .panel-qizheng [class*="text-[#9a5fc0]"] { color: #837766 !important; }
+.panel-qizheng [class*="bg-[#f3e8ff]"], .panel-qizheng [class*="bg-[#f7eefb]"],
+.panel-qizheng [class*="bg-[#efe4ff]"] { background-color: #ece9df !important; }
+.panel-qizheng [class*="border-[#f5d7f0]"], .panel-qizheng [class*="border-[#f9e8f6]"] { border-color: var(--hairline) !important; }
+.panel-qizheng [class*="outline-[#f0abfc]"], .panel-qizheng [class*="outline-[#d946ef]"] { outline-color: var(--gilt-deep) !important; }
+.panel-qizheng .grad-text { background: linear-gradient(105deg, #35446c, #6e7da6 58%, #b68a52) !important; -webkit-background-clip: text !important; background-clip: text !important; }
+.panel-qizheng .grad-btn { background: linear-gradient(135deg, #3d4c73, #65759d 56%, #b68a52 120%) !important; }
+.panel-qizheng .soft-card { background: linear-gradient(160deg, #fffdf8, #f3eddf) !important; }
+.panel-qizheng .chip-on { background: linear-gradient(135deg, #3d4c73, #65759d) !important; }
+.panel-qizheng nav[aria-label="主导航"] { background: rgba(248, 242, 230, 0.94) !important; border-top-color: var(--hairline) !important; }
+.panel-qizheng nav [class*="text-[#9a7fae]"] { color: #8a7c68 !important; }
+.panel-qizheng nav [class*="text-[#c026d3]"] { color: #3d4c73 !important; }
+.panel-qizheng nav .grad-btn { box-shadow: 0 10px 24px rgba(61, 76, 115, 0.35) !important; }
+
+/* ---------- 塔罗抽牌仪式 ---------- */
+.oracle-draw { position: relative; }
+.oracle-question-card { border-radius: 20px !important; }
+.oracle-ritual {
+  position: relative; overflow: hidden; color: #f8ecd8; border-radius: 26px;
+  border: 1px solid rgba(190, 151, 96, 0.62);
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(128, 62, 66, 0.38), transparent 48%),
+    radial-gradient(circle at 12% 6%, rgba(227, 193, 141, 0.16), transparent 30%),
+    linear-gradient(152deg, #141830 0%, #24213b 54%, #382237 100%);
+  box-shadow: 0 24px 60px rgba(17, 14, 28, 0.34), inset 0 0 0 1px rgba(255, 232, 190, 0.06);
+  padding: 22px 14px 18px;
+}
+.oracle-ritual::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.55;
+  background-image:
+    radial-gradient(circle at 18px 12px, #efd39f 0.6px, transparent 1px),
+    radial-gradient(circle at 67px 48px, #c2c6e5 0.5px, transparent 0.9px),
+    radial-gradient(circle at 113px 79px, #f7e6cc 0.7px, transparent 1.1px);
+  background-size: 87px 119px, 91px 83px, 137px 127px;
+}
+.oracle-ritual-head { position: relative; text-align: center; z-index: 2; }
+.oracle-kicker { margin: 0; font: 600 10px/1.4 var(--roman); letter-spacing: 0.28em; color: #c7ab7d; }
+.oracle-ritual-head h2 { margin: 10px 0 4px; font: 600 clamp(21px, 6vw, 25px)/1.4 var(--book); letter-spacing: 0.08em; color: #fff0d1; }
+.oracle-ritual-note { margin: 0 auto; max-width: 330px; font-size: 12.5px; line-height: 1.65; color: #d8cacc; min-height: 2.5em; }
+.oracle-steps {
+  list-style: none; display: flex; justify-content: space-between; position: relative;
+  width: min(100%, 370px); margin: 16px auto 2px; padding: 0; gap: 0;
+}
+.oracle-steps::before, .oracle-steps::after {
+  content: ""; position: absolute; top: 5px; left: 10%; right: 10%; height: 1px; background: rgba(215, 195, 173, 0.34);
+}
+.oracle-steps::after { background: #e8c186; right: auto; width: var(--progress, 0%); transition: width 0.55s ease; }
+.oracle-steps li { position: relative; z-index: 1; width: 20%; display: grid; justify-items: center; gap: 8px; font-size: 10.5px; color: #bfb1bc; letter-spacing: 0.06em; }
+.oracle-steps li::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #2b2437; border: 1px solid #b9a4b4; box-shadow: 0 0 0 3px #2b2437; }
+.oracle-steps li[aria-current] { color: #f3d7a2; font-weight: 600; }
+.oracle-steps li[aria-current]::before { background: #eccb92; border-color: #f3d7a2; border-radius: 2px; transform: rotate(45deg); }
+
+.oracle-deck-stage { position: relative; height: 250px; margin: 8px auto 0; perspective: 1000px; }
+.oracle-orbit { position: absolute; inset: 8% 8% auto; aspect-ratio: 1; max-width: 300px; margin: auto; border-radius: 50%; border: 1px solid rgba(227, 193, 141, 0.2); animation: oracle-turn 70s linear infinite; }
+.oracle-orbit::before, .oracle-orbit::after { content: ""; position: absolute; border-radius: 50%; border: 1px dashed rgba(227, 193, 141, 0.18); }
+.oracle-orbit::before { inset: 12%; }
+.oracle-orbit::after { inset: 26%; border-color: rgba(194, 198, 229, 0.16); }
+.oracle-orbit span { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #efd39f; box-shadow: 0 0 9px #efd39f; }
+.oracle-orbit span:nth-child(1) { top: -2px; left: 50%; }
+.oracle-orbit span:nth-child(2) { bottom: 12%; left: 8%; background: #c2c6e5; }
+.oracle-orbit span:nth-child(3) { top: 24%; right: 4%; }
+.oracle-shuffle-card { position: absolute; left: 50%; top: 50%; transform-origin: 50% 80%; margin-left: -37px; margin-top: -62px; filter: drop-shadow(0 18px 22px rgba(5, 4, 16, 0.5)); }
+.oracle-shuffle-card:nth-of-type(2) { transform: rotate(-13deg) translateX(-55px); }
+.oracle-shuffle-card:nth-of-type(3) { transform: rotate(10deg) translateX(52px); }
+.oracle-shuffle-card:nth-of-type(4) { transform: rotate(-4deg) translateX(-18px); }
+.oracle-shuffle-card:nth-of-type(5) { transform: rotate(5deg) translateX(20px); }
+.oracle-shuffle-card:nth-of-type(6) { transform: translateY(-10px); z-index: 3; }
+.oracle-ritual[data-stage="shuffle"] .oracle-shuffle-card { animation: oracle-shuffle 0.85s cubic-bezier(.36,.07,.19,.97) infinite alternate; animation-delay: calc(var(--i) * -0.12s); }
+.oracle-ritual[data-stage="gather"] .oracle-shuffle-card { transform: translateY(calc(var(--i) * -2px)) rotate(calc((var(--i) - 2) * 1.4deg)); transition: transform 0.7s cubic-bezier(.2,.8,.2,1); }
+.oracle-glow { position: absolute; left: 50%; top: 52%; width: 240px; height: 150px; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(214, 137, 90, 0.26), transparent); filter: blur(12px); animation: oracle-breathe 3.6s ease-in-out infinite; }
+
+.oracle-pick { position: relative; margin-top: 8px; }
+.oracle-slots { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin: 2px auto 0; max-width: 420px; }
+.oracle-slot { width: 48px; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.oracle-slot-card {
+  position: relative; width: 38px; height: 61px; border-radius: 6px; border: 1px dashed rgba(227, 193, 141, 0.48);
+  display: grid; place-items: center; color: #b7a18b; font: 600 12px var(--roman); background: rgba(255, 238, 204, 0.04);
+}
+.oracle-slot.is-next .oracle-slot-card { border-color: #e9c58c; color: #f0d5a6; box-shadow: 0 0 16px rgba(227, 193, 141, 0.22); }
+.oracle-slot-card > div { width: 38px !important; height: 61px !important; }
+.oracle-slot-order { position: absolute; right: -5px; top: -6px; width: 17px; height: 17px; border-radius: 50%; background: #e8c58c; color: #4a2733; font: 700 10px/17px var(--roman); }
+.oracle-slot small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 9px; color: #c4b0b5; }
+.oracle-fan-scroll { overflow-x: auto; overflow-y: hidden; margin: 4px -14px 0; padding: 64px 24px 30px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.oracle-fan-scroll::-webkit-scrollbar { display: none; }
+.oracle-fan { position: relative; height: 150px; margin: 0 auto; }
+.oracle-fan-card {
+  position: absolute; bottom: 6px; padding: 0; border: 0; background: transparent; cursor: pointer;
+  transform-origin: 50% 135%; transform: rotate(var(--angle)) translateY(0);
+  transition: transform 0.26s cubic-bezier(.2,.8,.2,1), filter 0.2s ease;
+  filter: drop-shadow(0 10px 10px rgba(4, 3, 13, 0.45));
+}
+.oracle-fan-card > div { width: 62px !important; height: 100px !important; border-radius: 7px !important; }
+.oracle-fan-card:not(:disabled):hover { transform: rotate(var(--angle)) translateY(-12px) scale(1.04); filter: drop-shadow(0 16px 16px rgba(4, 3, 13, 0.5)) brightness(1.12); }
+.oracle-fan-card.is-picked { transform: rotate(var(--angle)) translateY(-20px); opacity: 0.82; }
+.oracle-pick-badge { position: absolute; right: -3px; top: -6px; width: 19px; height: 19px; border-radius: 50%; background: #f0cf96; color: #4a2733; font: 700 11px/19px var(--roman); box-shadow: 0 0 0 2px #5d2637; z-index: 3; }
+.oracle-pick-footer { display: flex; align-items: center; justify-content: center; gap: 13px; flex-wrap: wrap; font-size: 11.5px; color: #cab6b9; }
+.oracle-pick-footer b { color: #f1d29b; font-size: 15px; }
+.oracle-pick-footer button { color: #e7c896; text-decoration: underline; text-underline-offset: 3px; font-size: 11.5px; }
+.oracle-seed-note { text-align: center; font-size: 10.5px; color: #9e8e99; margin-top: 10px; }
+
+.oracle-table { position: relative; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 14px; padding: 18px 2px 8px; min-height: 210px; }
+.oracle-dealt { display: flex; flex-direction: column; align-items: center; gap: 7px; animation: oracle-deal-in 0.7s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: calc(var(--i) * 0.12s); }
+.oracle-dealt p { margin: 0; font: 600 11px var(--book); color: #ecd2a6; letter-spacing: 0.06em; }
+.oracle-table.is-three-guide { max-width: 360px; margin: 0 auto; }
+.oracle-table.is-three-guide .oracle-dealt:nth-child(4) { flex-basis: 100%; margin-top: 4px; }
+.oracle-table.is-three-guide .oracle-dealt:nth-child(4) p { color: #f2d08d; font-weight: 700; }
+.oracle-flip { position: relative; transform-style: preserve-3d; transition: transform 0.8s cubic-bezier(.3,.05,.2,1); transition-delay: calc(var(--i) * 0.22s); }
+.oracle-flip[data-open="true"] { transform: rotateY(180deg); }
+.oracle-flip-back, .oracle-flip-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.oracle-flip-back { position: absolute; inset: 0; z-index: 2; }
+.oracle-flip-face { transform: rotateY(180deg); position: relative; z-index: 1; }
+.oracle-actions { position: relative; z-index: 2; margin-top: 12px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.oracle-skip { color: #e8cc9d; font-size: 12.5px; letter-spacing: 0.06em; border: 1px solid rgba(227, 193, 141, 0.46); border-radius: 24px; padding: 9px 20px; background: rgba(255, 227, 190, 0.04); }
+.oracle-skip:not(:disabled):hover { background: rgba(241, 211, 145, 0.12); }
+.oracle-cta { letter-spacing: 0.08em; }
+
+@keyframes oracle-turn { to { transform: rotate(360deg); } }
+@keyframes oracle-breathe { 50% { opacity: 0.5; transform: translate(-50%, -50%) scale(1.08); } }
+@keyframes oracle-shuffle {
+  0% { translate: -20px 8px; rotate: -8deg; }
+  100% { translate: 18px -6px; rotate: 7deg; }
+}
+@keyframes oracle-deal-in { from { opacity: 0; transform: translateY(-26px) scale(0.88); } }
+@media (prefers-reduced-motion: reduce) {
+  .oracle-ritual *, .oracle-ritual *::before, .oracle-ritual *::after {
+    animation: none !important; transition: none !important;
+  }
+  .oracle-flip[data-open="true"] { transform: rotateY(180deg); }
+}
+
+/* ---------- 设置页 ---------- */
+.atlas-settings { max-width: 760px; }
+.settings-back { color: var(--cinnabar) !important; font-size: 14px; text-decoration: none; }
+.settings-title { margin: 18px 0 6px; padding-bottom: 20px; border-bottom: 1px solid var(--hairline); }
+.settings-title p { margin: 0; font: 600 10px var(--roman); letter-spacing: 0.3em; color: var(--gilt-deep); }
+.settings-title h1 { margin: 6px 0 2px; font: 600 36px/1.15 var(--book); letter-spacing: 0.08em; }
+.settings-title span { color: var(--muted); font-size: 12.5px; letter-spacing: 0.12em; }
+.settings-block { padding: 24px 0 26px; border-bottom: 1px solid var(--hairline); }
+.settings-heading { display: flex; align-items: baseline; gap: 14px; }
+.settings-heading h2 { margin: 0; font: 600 22px var(--book); color: var(--ink-strong); }
+.settings-kicker { font: 600 9.5px var(--roman); letter-spacing: 0.26em; color: var(--gilt-deep); }
+.settings-lead { margin: 8px 0 14px; font-size: 13px; line-height: 1.7; color: var(--muted); }
+.segmented { display: inline-flex; padding: 3px; border: 1px solid var(--hairline); border-radius: 999px; background: #f3eadb; }
+.segmented button { border: 0; border-radius: 999px; padding: 8px 18px; font-size: 13px; color: var(--muted); background: transparent; }
+.segmented button[aria-pressed="true"] { background: var(--night); color: var(--gilt-pale); box-shadow: 0 4px 12px rgba(21, 23, 41, 0.24); }
+.settings-note { margin-top: 14px; padding: 16px 18px; border: 1px solid var(--hairline); border-radius: 14px; background: #fffaf0; }
+.settings-note b { font: 600 15px var(--book); }
+.settings-note p { margin: 4px 0 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+.provider-form { margin-top: 14px; display: grid; gap: 14px; }
+.provider-form label { display: block; }
+.provider-form label > span { display: block; margin-bottom: 6px; font-size: 12.5px; font-weight: 600; color: var(--ink-strong); letter-spacing: 0.04em; }
+.provider-form input { width: 100%; border: 1px solid var(--hairline); border-radius: 10px; background: #fffdf7; padding: 11px 13px; font-size: 14px; color: var(--ink); outline: none; }
+.provider-form input:focus { border-color: var(--gilt-deep); box-shadow: 0 0 0 3px rgba(182, 138, 82, 0.12); }
+.provider-form small { display: block; margin-top: 5px; color: var(--muted); font-size: 11.5px; line-height: 1.55; }
+.key-row { display: flex; gap: 8px; }
+.key-row input { flex: 1; }
+.mini-button { flex: none; border: 1px solid var(--hairline); border-radius: 9px; background: #f5ecdd; padding: 0 14px; font-size: 12px; color: var(--ink); }
+.settings-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 16px; }
+.settings-primary, .settings-secondary, .settings-ghost { border-radius: 999px; padding: 10px 20px; font-size: 13px; font-weight: 600; min-height: 42px; }
+.settings-primary { background: var(--night); color: var(--gilt-pale); border: 1px solid #3a3550; box-shadow: 0 6px 16px rgba(21, 23, 41, 0.2); }
+.settings-secondary { background: #fffaf0; color: var(--ink); border: 1px solid var(--hairline); }
+.settings-ghost { background: transparent; color: var(--muted); border: 1px dashed var(--hairline); }
+.settings-status { margin: 12px 0 0; padding: 10px 14px; border-radius: 10px; font-size: 12.5px; line-height: 1.6; }
+.settings-status.is-ok { background: #e9f1e7; color: #2f5b43; border: 1px solid #c8ddc9; }
+.settings-status.is-error { background: #f8e5df; color: #8b372d; border: 1px solid #e9c2b8; }
+.backup-domains { display: flex; gap: 9px; flex-wrap: wrap; }
+.check-pill { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--hairline); border-radius: 999px; padding: 7px 14px; background: #fffaf0; font-size: 13px; cursor: pointer; }
+.check-pill input { accent-color: var(--cinnabar); width: 16px; height: 16px; }
+.backup-preview, .backup-result { margin-top: 14px; padding: 14px 16px; border: 1px solid var(--hairline); border-radius: 13px; background: #fffaf0; font-size: 12.5px; line-height: 1.65; }
+.backup-preview ul, .backup-result ul { margin: 6px 0; padding-left: 19px; color: var(--muted); }
+.backup-preview details, .backup-result details { margin-top: 6px; color: var(--muted); }
+.backup-preview .settings-primary { margin-top: 10px; }
+.settings-footnote { margin-top: 12px; color: var(--muted-soft); font-size: 11.5px; line-height: 1.6; }
+.settings-toggle { display: flex; align-items: center; justify-content: space-between; gap: 22px; padding: 14px 0; cursor: pointer; }
+.settings-toggle b { font-size: 14px; color: var(--ink-strong); }
+.settings-toggle small { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }
+.settings-toggle input { width: 22px; height: 22px; accent-color: var(--cinnabar); flex: none; }
+.settings-footer { padding: 24px 0 10px; text-align: center; font-size: 11px; color: var(--muted-soft); letter-spacing: 0.08em; }
+
+/* ---------- 塔罗历史 ---------- */
+.oracle-history-tools { display: flex; align-items: center; gap: 8px; margin-top: 18px; }
+.history-search { flex: 1; border-radius: 999px !important; padding: 10px 16px; font-size: 13px; }
+.oracle-history-tools > button { flex: none; font-size: 12px; color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+.history-invalid { margin: 10px 0 0; padding: 9px 13px; border-radius: 10px; background: #f6ead3; border: 1px solid #e4cfa8; color: #7f5a2a; font-size: 11.5px; line-height: 1.55; }
+.history-pager { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 4px 2px; font-size: 12px; color: var(--muted); }
+.history-pager button { border: 1px solid var(--hairline); background: #fffaf0; color: var(--ink); border-radius: 999px; padding: 7px 15px; font-size: 12px; }
+.history-pager button:disabled { opacity: 0.4; }
+
+/* ---------- 星盘表单补充 ---------- */
+.birth-unknown { margin-top: 5px; font-size: 11px; color: #59688f; text-decoration: underline; text-underline-offset: 3px; }
+.birth-note { margin-top: 7px; font-size: 11px; line-height: 1.6; color: #8b7c69; }
+.birth-note.is-warn { padding: 8px 11px; border: 1px solid #e2c9a1; border-radius: 9px; background: #f7ecd7; color: #7d5828; }
+
+/* 六爻剩余紫色渐变/按钮统一为松青 */
+.panel-liuyao [class*="from-[#7c5cd6]"],
+.panel-liuyao [class*="from-[#b06fd6]"] {
+  background-image: linear-gradient(135deg, #2e5b50, #4c7768) !important;
+}
+.panel-liuyao [class*="from-[#f0e6ff]"],
+.panel-liuyao [class*="from-[#f6efff]"] {
+  background-image: linear-gradient(135deg, #e8eee6, #f5eddf) !important;
+}
+.panel-liuyao [class*="bg-[#7c3aed]"] { background-color: #2e5b50 !important; }
+.panel-liuyao [class*="bg-[#e5488d]"] { background-color: #a74b39 !important; }
+.panel-liuyao [class*="text-[#7c3aed]"] { color: #2e5b50 !important; }
+.panel-liuyao [class*="bg-[#efe7fd]"] { background-color: #e9e2d3 !important; }
+.panel-liuyao [class*="text-[#6d4fc4]"].underline, .panel-liuyao [class*="text-[#6d4fc4]"] { color: #2e5b50 !important; }
+.panel-liuyao [class*="shadow-purple"] { --tw-shadow-color: rgba(46, 91, 80, 0.18) !important; }
+.panel-liuyao [class*="ring-white"] { --tw-ring-color: rgba(255, 250, 240, 0.9) !important; }

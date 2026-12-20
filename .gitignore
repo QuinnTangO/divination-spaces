@@ -6,3 +6,15 @@
 **/.space-build/
 **/.harness/
 *.muse-github-snapshot-sync.json
+.bun-cache/
+.preview/
+*.tsbuildinfo*
+*.local
+.env*
+!.env.example
+.DS_Store
+.lrnev/runtime/
+.lrnev/locks/
+.lrnev/agents/
+
+/node_modules

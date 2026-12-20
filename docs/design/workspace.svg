@@ -1,0 +1,215 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-labelledby="svg-title svg-desc" width="1440" height="1120" viewBox="0 0 1440 1120">
+<title id="svg-title">六爻 · 风火家人</title>
+<desc id="svg-desc">纳甲盘取自本项目引擎，六二持世，九五为应。</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#171827"/><stop offset="1" stop-color="#242031"/></linearGradient>
+ <pattern id="dust" width="70" height="70" patternUnits="userSpaceOnUse"><circle cx="12" cy="13" r="1" fill="#f4dfb7" opacity=".35"/><circle cx="52" cy="45" r=".7" fill="#f4dfb7" opacity=".4"/></pattern>
+ <clipPath id="screen"><rect x="520" y="166" width="400" height="866" rx="46"/></clipPath>
+<linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf7ed"/><stop offset="1" stop-color="#eee6d8"/></linearGradient>
+<linearGradient id="midnight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16192e"/><stop offset="0.66" stop-color="#242341"/><stop offset="1" stop-color="#302741"/></linearGradient>
+<linearGradient id="stamp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fcdeb3"/><stop offset="0.45" stop-color="#e9c496"/><stop offset="1" stop-color="#b58c58"/></linearGradient>
+<linearGradient id="cinnabar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bb5e48"/><stop offset="1" stop-color="#963d33"/></linearGradient>
+<radialGradient id="moonlight"><stop stop-color="#927396" stop-opacity=".6"/><stop offset="1" stop-color="#927396" stop-opacity="0"/></radialGradient>
+<radialGradient id="firelight"><stop stop-color="#bd7352" stop-opacity=".6"/><stop offset="1" stop-color="#bd7352" stop-opacity="0"/></radialGradient>
+<g id="brand-icon"><circle r="14.7" fill="none" stroke="#dfc48e" stroke-width=".8"/><path d="M2 -10A10 10 0 1 0 10 2A9.6 9.6 0 0 1 2 -10Z" fill="#e1c48e"/><path d="M5 -10L6.4 -5.3 11 -4 6.4 -2.6 5 2 3.6 -2.6 -1 -4 3.6 -5.3Z" fill="#ffe8ae"/></g>
+<g id="nav-atlas"><path d="M0 9Q-4 5 -11 7V-7Q-5 -9 0 -5Q5 -9 11 -7V7Q4 5 0 9ZM0 -5V9M-7 -3Q-5 -3 -3 -2M7 -3Q5 -3 3 -2"/></g>
+<g id="nav-tarot"><g transform="rotate(12)"><rect x="-6" y="-10" rx="2.4" width="13" height="20"/><path d="M.5 -5L2 -1 5 0 2 1 .5 5 -1 1 -4 0 -1 -1Z"/></g><path d="M-8 -8L-11 -7 -8 9 -5.5 8"/></g>
+<g id="nav-hex"><path d="M-10 -9H10M-10 -5.4H10M-10 -1.8H-2M2 -1.8H10M-10 1.8H10M-10 5.4H-2M2 5.4H10M-10 9H10" stroke-width="2.1" stroke-linecap="butt"/></g>
+<g id="nav-chart"><circle r="9.5"/><ellipse rx="13" ry="4.5" transform="rotate(-32)"/><circle r="1.7"/><circle cx="7" cy="-7" r="1.5"/></g>
+<g id="nav-settings"><path d="M-9 -6H-4M0 -6H9M-9 0H3M7 0H9M-9 6H-2M2 6H9"/><circle cx="-2" cy="-6" r="2"/><circle cx="5" r="2"/><circle cy="6" r="2"/></g>
+<g id="back"><path d="M4 -8L-4 0 4 8" stroke="#e9d6b0" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g id="share"><path d="M0 3V-10M-5 -5L0 -10 5 -5M-5 -1H-9V9H9V-1H5" fill="none" stroke="#e9d6b0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+</defs>
+<rect width="1440" height="1120" fill="url(#bg)"/><rect width="1440" height="1120" fill="url(#dust)"/>
+<text x="86" y="78" fill="#e4cfaa" font-family="Georgia,serif" font-size="13" letter-spacing="4">DIVINATION ATLAS · VISUAL STUDY 02</text>
+<text x="86" y="142" fill="#f7f1e6" font-family="'Noto Serif SC','Songti SC',serif" font-size="36" letter-spacing="2">占卜工作区 · 六爻</text>
+<text x="88" y="178" fill="#aaa8b5" font-family="'Noto Sans SC','PingFang SC',sans-serif" font-size="13">卦象、依据与追问，在同一屏对照。</text>
+<rect x="516" y="162" width="408" height="874" rx="50" fill="#000" opacity=".56"/>
+<rect x="510" y="156" width="420" height="886" rx="50" fill="#090b12" stroke="#8d7759" stroke-width="1.2"/>
+<g clip-path="url(#screen)">
+<g transform="translate(520 166)">
+<rect x="0" y="0" width="400" height="866" fill="url(#paper)"/>
+<rect x="0" y="0" width="400" height="183" fill="#192c30"/>
+<circle cx="267.5" cy="138.1" r="1.05" fill="#efd39f" opacity="0.56"/>
+<circle cx="155.4" cy="175.4" r="0.7" fill="#c2c6e5" opacity="0.35"/>
+<circle cx="103.1" cy="45.8" r="0.7" fill="#f7e6cc" opacity="0.74"/>
+<circle cx="305.5" cy="157.9" r="0.45" fill="#c2c6e5" opacity="0.62"/>
+<circle cx="347.3" cy="162.0" r="0.45" fill="#c2c6e5" opacity="0.52"/>
+<circle cx="342.1" cy="13.0" r="0.45" fill="#f7e6cc" opacity="0.27"/>
+<circle cx="228.7" cy="74.5" r="0.8" fill="#f7e6cc" opacity="0.64"/>
+<circle cx="118.1" cy="161.0" r="0.55" fill="#c2c6e5" opacity="0.81"/>
+<circle cx="92.0" cy="96.0" r="0.45" fill="#efd39f" opacity="0.49"/>
+<circle cx="54.7" cy="110.2" r="0.45" fill="#c2c6e5" opacity="0.67"/>
+<circle cx="2.7" cy="80.0" r="0.8" fill="#c2c6e5" opacity="0.33"/>
+<circle cx="189.7" cy="88.0" r="0.7" fill="#f7e6cc" opacity="0.78"/>
+<circle cx="342.1" cy="156.7" r="0.55" fill="#efd39f" opacity="0.28"/>
+<circle cx="148.8" cy="20.0" r="0.7" fill="#efd39f" opacity="0.54"/>
+<circle cx="177.5" cy="51.6" r="0.55" fill="#f7e6cc" opacity="0.51"/>
+<circle cx="121.8" cy="134.7" r="0.45" fill="#efd39f" opacity="0.44"/>
+<circle cx="381.2" cy="74.0" r="0.8" fill="#efd39f" opacity="0.53"/>
+<circle cx="178.2" cy="168.3" r="0.55" fill="#f7e6cc" opacity="0.64"/>
+<circle cx="29.8" cy="22.2" r="0.8" fill="#f7e6cc" opacity="0.77"/>
+<circle cx="328.5" cy="35.7" r="0.8" fill="#c2c6e5" opacity="0.73"/>
+<circle cx="169.4" cy="166.5" r="0.55" fill="#efd39f" opacity="0.77"/>
+<circle cx="245.2" cy="51.0" r="0.45" fill="#c2c6e5" opacity="0.58"/>
+<circle cx="140.9" cy="44.5" r="0.7" fill="#c2c6e5" opacity="0.44"/>
+<circle cx="9.7" cy="49.4" r="0.55" fill="#efd39f" opacity="0.37"/>
+<circle cx="206.9" cy="132.3" r="0.55" fill="#f7e6cc" opacity="0.73"/>
+<circle cx="317.4" cy="98.9" r="0.7" fill="#c2c6e5" opacity="0.69"/>
+<circle cx="208.9" cy="113.7" r="1.05" fill="#f7e6cc" opacity="0.74"/>
+<circle cx="369.6" cy="153.4" r="0.55" fill="#efd39f" opacity="0.28"/>
+<circle cx="337.0" cy="20.4" r="1.05" fill="#efd39f" opacity="0.41"/>
+<circle cx="184.4" cy="66.7" r="0.7" fill="#f7e6cc" opacity="0.47"/>
+<circle cx="175.9" cy="148.2" r="0.45" fill="#c2c6e5" opacity="0.65"/>
+<circle cx="208.9" cy="72.7" r="0.45" fill="#f7e6cc" opacity="0.31"/>
+<circle cx="172.6" cy="80.6" r="0.7" fill="#efd39f" opacity="0.43"/>
+<circle cx="108.3" cy="172.0" r="0.8" fill="#efd39f" opacity="0.82"/>
+<circle cx="65.4" cy="116.8" r="1.05" fill="#efd39f" opacity="0.67"/>
+<circle cx="203.2" cy="153.8" r="1.05" fill="#f7e6cc" opacity="0.29"/>
+<circle cx="269.6" cy="107.9" r="0.55" fill="#c2c6e5" opacity="0.68"/>
+<g transform="translate(345 112)">
+<circle cx="0" cy="0" r="83" fill="none" stroke="#789b89" stroke-width="0.52" opacity="0.55"/>
+<circle cx="0" cy="0" r="69" fill="none" stroke="#789b89" stroke-width="0.65" opacity="0.37"/>
+<path d="M0.00 -60.00L0.00 -68.00M5.67 -64.75L5.93 -67.74M11.29 -64.01L11.81 -66.97M16.82 -62.79L17.60 -65.68M22.23 -61.08L23.26 -63.90M25.36 -54.38L28.74 -61.63M32.50 -56.29L34.00 -58.89M37.28 -53.24L39.00 -55.70M41.78 -49.79L43.71 -52.09M45.96 -45.96L48.08 -48.08M45.96 -38.57L52.09 -43.71M53.24 -37.28L55.70 -39.00M56.29 -32.50L58.89 -34.00M58.91 -27.47L61.63 -28.74M61.08 -22.23L63.90 -23.26M57.96 -15.53L65.68 -17.60M64.01 -11.29L66.97 -11.81M64.75 -5.67L67.74 -5.93M65.00 -0.00L68.00 -0.00M64.75 5.67L67.74 5.93M59.09 10.42L66.97 11.81M62.79 16.82L65.68 17.60M61.08 22.23L63.90 23.26M58.91 27.47L61.63 28.74M56.29 32.50L58.89 34.00M49.15 34.41L55.70 39.00M49.79 41.78L52.09 43.71M45.96 45.96L48.08 48.08M41.78 49.79L43.71 52.09M37.28 53.24L39.00 55.70M30.00 51.96L34.00 58.89M27.47 58.91L28.74 61.63M22.23 61.08L23.26 63.90M16.82 62.79L17.60 65.68M11.29 64.01L11.81 66.97M5.23 59.77L5.93 67.74M0.00 65.00L0.00 68.00M-5.67 64.75L-5.93 67.74M-11.29 64.01L-11.81 66.97M-16.82 62.79L-17.60 65.68M-20.52 56.38L-23.26 63.90M-27.47 58.91L-28.74 61.63M-32.50 56.29L-34.00 58.89M-37.28 53.24L-39.00 55.70M-41.78 49.79L-43.71 52.09M-42.43 42.43L-48.08 48.08M-49.79 41.78L-52.09 43.71M-53.24 37.28L-55.70 39.00M-56.29 32.50L-58.89 34.00M-58.91 27.47L-61.63 28.74M-56.38 20.52L-63.90 23.26M-62.79 16.82L-65.68 17.60M-64.01 11.29L-66.97 11.81M-64.75 5.67L-67.74 5.93M-65.00 0.00L-68.00 0.00M-59.77 -5.23L-67.74 -5.93M-64.01 -11.29L-66.97 -11.81M-62.79 -16.82L-65.68 -17.60M-61.08 -22.23L-63.90 -23.26M-58.91 -27.47L-61.63 -28.74M-51.96 -30.00L-58.89 -34.00M-53.24 -37.28L-55.70 -39.00M-49.79 -41.78L-52.09 -43.71M-45.96 -45.96L-48.08 -48.08M-41.78 -49.79L-43.71 -52.09M-34.41 -49.15L-39.00 -55.70M-32.50 -56.29L-34.00 -58.89M-27.47 -58.91L-28.74 -61.63M-22.23 -61.08L-23.26 -63.90M-16.82 -62.79L-17.60 -65.68M-10.42 -59.09L-11.81 -66.97M-5.67 -64.75L-5.93 -67.74" stroke="#dfc38d" stroke-width="0.65" fill="none" opacity="0.5"/>
+<circle cx="0" cy="0" r="50" fill="none" stroke="#c6ae7c" stroke-width="0.5" opacity="0.65"/>
+<circle cx="0" cy="0" r="43" fill="none" stroke="#b5c7ad" stroke-width="0.6" opacity="0.6"/>
+<path d="M-19 -17H19M-19 -10H19M-19 -3H-4 M4 -3H19M-19 6H19M-19 13H-4M4 13H19M-19 20H19" stroke="#efcf8f" stroke-width="3.5" fill="none" opacity="0.96"/>
+<g transform="translate(-44 -22)">
+<g transform="scale(0.45)">
+<path d="M0 -10C.9 -2.2 1.6 -1 8 0C1.6 1 .9 2.2 0 10C-.9 2.2 -1.6 1 -8 0C-1.6 -1 -.9 -2.2 0 -10Z" fill="#f4d598" opacity="1"/>
+</g>
+</g>
+<g transform="translate(30 -29)">
+<g transform="scale(0.40)">
+<path d="M0 -10C.9 -2.2 1.6 -1 8 0C1.6 1 .9 2.2 0 10C-.9 2.2 -1.6 1 -8 0C-1.6 -1 -.9 -2.2 0 -10Z" fill="#f4d598" opacity="1"/>
+</g>
+</g>
+</g>
+<use xlink:href="#back" x="33" y="39"/>
+<text x="200" y="45" fill="#fff0cf" font-family="'Songti SC','Noto Serif CJK SC','Noto Serif SC','STSong','Source Han Serif SC',serif" font-size="16" letter-spacing="2" text-anchor="middle" font-weight="600">六爻预测</text>
+<use xlink:href="#share" x="365" y="39"/>
+<text x="24" y="88" fill="#a9cdbd" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12" letter-spacing="0.7">事业  /  铜钱起卦</text>
+<text x="23" y="121" fill="#fff8e7" font-family="'Songti SC','Noto Serif CJK SC','Noto Serif SC','STSong','Source Han Serif SC',serif" font-size="23" letter-spacing="0.65" font-weight="600">这份新工作适合我吗？</text>
+<text x="24" y="150" fill="#d1ddd8" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12.5" letter-spacing="0.3">2026.12.20    21:15    ·    北京时间</text>
+<rect x="17" y="169" width="366" height="351" rx="18" fill="#bdab92" opacity="0.26"/>
+<rect x="17" y="166" width="366" height="351" rx="18" fill="#fffcf5" stroke="#dfd3c1" stroke-width="1"/>
+<text x="35" y="205" fill="#213a36" font-family="'Songti SC','Noto Serif CJK SC','Noto Serif SC','STSong','Source Han Serif SC',serif" font-size="24" letter-spacing="2" font-weight="600">风火家人</text>
+<text x="363" y="203" fill="#49675f" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12.5" text-anchor="end">巽上离下  ·  巽宫二世</text>
+<text x="35" y="233" fill="#64594e" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13">庚子月    戊辰日    癸亥时</text>
+<text x="363" y="233" fill="#655846" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" text-anchor="end">旬空  戌亥</text>
+<path d="M34 249H365" stroke="#d8cbb5" stroke-width="0.85" fill="none"/>
+<text x="57" y="272" fill="#766652" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12" letter-spacing="1" text-anchor="middle">爻位</text>
+<text x="108" y="272" fill="#766652" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12" letter-spacing="1" text-anchor="middle">六神</text>
+<text x="159" y="272" fill="#766652" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12" letter-spacing="1" text-anchor="middle">六亲</text>
+<text x="220" y="272" fill="#766652" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12" letter-spacing="1" text-anchor="middle">纳甲</text>
+<text x="285" y="272" fill="#766652" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12" letter-spacing="1" text-anchor="middle">世应</text>
+<text x="338" y="272" fill="#766652" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12" letter-spacing="1" text-anchor="middle">爻象</text>
+<path d="M34 283H365" stroke="#eae0d0" stroke-width="0.8" fill="none"/>
+<text x="57" y="306" fill="#433e3e" font-family="'Songti SC','Noto Serif CJK SC','Noto Serif SC','STSong','Source Han Serif SC',serif" font-size="14" text-anchor="middle" font-weight="600">上九</text>
+<text x="108" y="306" fill="#433e3e" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" text-anchor="middle" font-weight="400">朱雀</text>
+<text x="159" y="306" fill="#433e3e" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" text-anchor="middle" font-weight="400">兄弟</text>
+<text x="220" y="306" fill="#433e3e" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13.5" text-anchor="middle" font-weight="400">辛卯木</text>
+<path d="M316 301H360" stroke="#393735" stroke-width="5.4" fill="none" data-line="6" data-yang="1"/>
+<path d="M35 318.5H365" stroke="#e6dac8" stroke-width="0.7" fill="none" opacity="0.66"/>
+<text x="57" y="341" fill="#433e3e" font-family="'Songti SC','Noto Serif CJK SC','Noto Serif SC','STSong','Source Han Serif SC',serif" font-size="14" text-anchor="middle" font-weight="600">九五</text>
+<text x="108" y="341" fill="#433e3e" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" text-anchor="middle" font-weight="400">青龙</text>
+<text x="159" y="341" fill="#433e3e" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" text-anchor="middle" font-weight="400">子孙</text>
+<text x="220" y="341" fill="#433e3e" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13.5" text-anchor="middle" font-weight="400">辛巳火</text>
+<rect x="273" y="325" width="24" height="22" rx="5" fill="#f3ddcf"/>
+<text x="285" y="341" fill="#974c39" font-family="'Songti SC','Noto Serif CJK SC','Noto Serif SC','STSong','Source Han Serif SC',serif" font-size="13" text-anchor="middle" font-weight="600">应</text>
+<path d="M316 336H360" stroke="#393735" stroke-width="5.4" fill="none" data-line="5" data-yang="1"/>
+<path d="M35 353.5H365" stroke="#e6dac8" stroke-width="0.7" fill="none" opacity="0.66"/>
+<text x="57" y="376" fill="#433e3e" font-family="'Songti SC','Noto Serif CJK SC','Noto Serif SC','STSong','Source Han Serif SC',serif" font-size="14" text-anchor="middle" font-weight="600">六四</text>
+<text x="108" y="376" fill="#433e3e" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" text-anchor="middle" font-weight="400">玄武</text>
+<text x="159" y="376" fill="#433e3e" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" text-anchor="middle" font-weight="400">妻财</text>
+<text x="220" y="376" fill="#433e3e" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13.5" text-anchor="middle" font-weight="400">辛未土</text>
+<path d="M316 371H334 M342 371H360" stroke="#393735" stroke-width="5.4" fill="none" data-line="4" data-yang="0"/>
+<path d="M35 388.5H365" stroke="#e6dac8" stroke-width="1" fill="none" opacity="0.94"/>
+<text x="57" y="411" fill="#433e3e" font-family="'Songti SC','Noto Serif CJK SC','Noto Serif SC','STSong','Source Han Serif SC',serif" font-size="14" text-anchor="middle" font-weight="600">九三</text>
+<text x="108" y="411" fill="#433e3e" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" text-anchor="middle" font-weight="400">白虎</text>
+<text x="159" y="411" fill="#433e3e" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" text-anchor="middle" font-weight="400">父母</text>
+<text x="220" y="411" fill="#433e3e" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13.5" text-anchor="middle" font-weight="400">己亥水</text>
+<path d="M316 406H360" stroke="#393735" stroke-width="5.4" fill="none" data-line="3" data-yang="1"/>
+<path d="M35 423.5H365" stroke="#e6dac8" stroke-width="0.7" fill="none" opacity="0.66"/>
+<rect x="29" y="425" width="342" height="32" rx="6" fill="#e6eee6"/>
+<text x="57" y="446" fill="#294c42" font-family="'Songti SC','Noto Serif CJK SC','Noto Serif SC','STSong','Source Han Serif SC',serif" font-size="14" text-anchor="middle" font-weight="600">六二</text>
+<text x="108" y="446" fill="#294c42" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" text-anchor="middle" font-weight="600">腾蛇</text>
+<text x="159" y="446" fill="#294c42" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" text-anchor="middle" font-weight="600">妻财</text>
+<text x="220" y="446" fill="#294c42" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13.5" text-anchor="middle" font-weight="600">己丑土</text>
+<rect x="273" y="430" width="24" height="22" rx="5" fill="#286055"/>
+<text x="285" y="446" fill="#fff8e7" font-family="'Songti SC','Noto Serif CJK SC','Noto Serif SC','STSong','Source Han Serif SC',serif" font-size="13" text-anchor="middle" font-weight="600">世</text>
+<path d="M316 441H334 M342 441H360" stroke="#2c584d" stroke-width="5.4" fill="none" data-line="2" data-yang="0"/>
+<path d="M35 458.5H365" stroke="#e6dac8" stroke-width="0.7" fill="none" opacity="0.66"/>
+<text x="57" y="481" fill="#433e3e" font-family="'Songti SC','Noto Serif CJK SC','Noto Serif SC','STSong','Source Han Serif SC',serif" font-size="14" text-anchor="middle" font-weight="600">初九</text>
+<text x="108" y="481" fill="#433e3e" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" text-anchor="middle" font-weight="400">勾陈</text>
+<text x="159" y="481" fill="#433e3e" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" text-anchor="middle" font-weight="400">兄弟</text>
+<text x="220" y="481" fill="#433e3e" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13.5" text-anchor="middle" font-weight="400">己卯木</text>
+<path d="M316 476H360" stroke="#393735" stroke-width="5.4" fill="none" data-line="1" data-yang="1"/>
+<path d="M35 496H365" stroke="#e6dac8" stroke-width="0.7" fill="none"/>
+<g transform="translate(22 550)">
+<g transform="translate(6 -5)">
+<path d="M0 -5L3.35 0 0 5 -3.35 0Z" fill="#a6533e" opacity="1"/>
+</g>
+<text x="21" y="0" fill="#263e37" font-family="'Songti SC','Noto Serif CJK SC','Noto Serif SC','STSong','Source Han Serif SC',serif" font-size="18" letter-spacing="1" font-weight="600">卦象要点</text>
+<text x="354" y="0" fill="#587367" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12" text-anchor="end">纳甲断法   /   静卦</text>
+</g>
+<text x="23" y="581" fill="#50463d" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14.3">六二妻财持世，九五子孙为应。六爻皆静。</text>
+<rect x="18" y="603" width="364" height="100" rx="14" fill="#e0eae3" stroke="#cbdacd" stroke-width="0.8"/>
+<path d="M36 620V646" stroke="#446957" stroke-width="2" fill="none"/>
+<text x="46" y="638" fill="#294e42" font-family="'Songti SC','Noto Serif CJK SC','Noto Serif SC','STSong','Source Han Serif SC',serif" font-size="16" letter-spacing="0.3" font-weight="600">先问清每天要做的事，再谈去留。</text>
+<text x="36" y="665" fill="#415849" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14">世爻落在妻财，可以先核对薪酬和投入；</text>
+<text x="36" y="687" fill="#415849" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14">应爻见子孙，再问问团队如何分担压力。</text>
+<rect x="18" y="719" width="232" height="48" rx="13" fill="#244f46"/>
+<g transform="translate(77 743)">
+<path d="M-8 -7H8Q11 -7 11 -4V4Q11 7 8 7H-1L-6 11V7H-8Q-11 7 -11 4V-4Q-11 -7 -8 -7ZM-5 0H5" stroke="#f6e6be" stroke-width="1.45" fill="none" stroke-linejoin="round"/>
+</g>
+<text x="151" y="749" fill="#fffaef" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="16" letter-spacing="1.5" text-anchor="middle" font-weight="600">继续追问</text>
+<rect x="260" y="719" width="122" height="48" rx="13" fill="#fcf7ea" stroke="#bca88c" stroke-width="1"/>
+<text x="321" y="749" fill="#5e5042" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="15" text-anchor="middle" font-weight="500">记录复盘</text>
+<rect x="0" y="782" width="400" height="84" fill="#191b31"/>
+<path d="M0 782.5H400" stroke="#aa8f67" stroke-width="0.8" fill="none"/>
+<rect x="136" y="851" width="128" height="4" rx="2" fill="#f3e8d6" opacity="0.85"/>
+<g transform="translate(44 806)" fill="none" stroke="#c6c5d2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<use xlink:href="#nav-atlas"/>
+</g>
+<text x="44" y="835" fill="#c6c5d2" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12" letter-spacing="0.7" text-anchor="middle" font-weight="500">首页</text>
+<g transform="translate(122 806)" fill="none" stroke="#c6c5d2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<use xlink:href="#nav-tarot"/>
+</g>
+<text x="122" y="835" fill="#c6c5d2" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12" letter-spacing="0.7" text-anchor="middle" font-weight="500">塔罗</text>
+<path d="M184 783H216" stroke="#f6d595" stroke-width="2.1" fill="none" stroke-linecap="round"/>
+<g transform="translate(200 806)" fill="none" stroke="#f6d595" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<use xlink:href="#nav-hex"/>
+</g>
+<text x="200" y="835" fill="#f6d595" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12" letter-spacing="0.7" text-anchor="middle" font-weight="500">六爻</text>
+<g transform="translate(278 806)" fill="none" stroke="#c6c5d2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<use xlink:href="#nav-chart"/>
+</g>
+<text x="278" y="835" fill="#c6c5d2" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12" letter-spacing="0.7" text-anchor="middle" font-weight="500">星盘</text>
+<g transform="translate(356 806)" fill="none" stroke="#c6c5d2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<use xlink:href="#nav-settings"/>
+</g>
+<text x="356" y="835" fill="#c6c5d2" font-family="'PingFang SC','Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12" letter-spacing="0.7" text-anchor="middle" font-weight="500">设置</text>
+</g>
+</g>
+<path d="M950 254H986" stroke="#bf9b62" stroke-width="0.75" fill="none"/>
+<g transform="translate(950 254)">
+<path d="M0 -3.5L2.35 0 0 3.5 -2.35 0Z" fill="#e5c78c" opacity="1"/>
+</g>
+<text x="1005" y="258" fill="#e5d2ad" font-family="Georgia,serif" font-size="11" letter-spacing="3">02 / THE READING DESK</text>
+
+<text x="1005" y="302" fill="#f3ecdf" font-family="'Noto Serif SC','Songti SC',serif" font-size="18">盘面是主角</text>
+<text x="1005" y="328" fill="#aaa8b5" font-family="'Noto Sans SC','PingFang SC',sans-serif" font-size="12">风火家人，巽上离下，六二持世、</text><text x="1005" y="348" fill="#aaa8b5" font-family="'Noto Sans SC','PingFang SC',sans-serif" font-size="12">九五为应。盘面取自项目排盘引擎。</text>
+
+<text x="1005" y="459" fill="#f3ecdf" font-family="'Noto Serif SC','Songti SC',serif" font-size="18">深色用于导航与仪式</text>
+<text x="1005" y="485" fill="#aaa8b5" font-family="'Noto Sans SC','PingFang SC',sans-serif" font-size="12">工作表面用暖纸白，保证盘表和长</text><text x="1005" y="505" fill="#aaa8b5" font-family="'Noto Sans SC','PingFang SC',sans-serif" font-size="12">文易读；松青标识六爻领域状态。</text>
+
+<text x="1005" y="670" fill="#f3ecdf" font-family="'Noto Serif SC','Songti SC',serif" font-size="18">追问保持原卦上下文</text>
+<text x="1005" y="696" fill="#aaa8b5" font-family="'Noto Sans SC','PingFang SC',sans-serif" font-size="12">「继续追问」沿用原卦，不另起卦。</text><text x="1005" y="716" fill="#aaa8b5" font-family="'Noto Sans SC','PingFang SC',sans-serif" font-size="12">复盘保留在下方，分享移到页首。</text>
+<rect x="1005" y="794" width="325" height="154" rx="20" fill="#202230" stroke="#47404a"/>
+<text x="1031" y="830" fill="#d9c49b" font-family="Georgia,serif" font-size="10" letter-spacing="2.6">READING PRINCIPLE</text>
+<text x="1031" y="862" fill="#f3ecdf" font-family="'Noto Serif SC','Songti SC',serif" font-size="17">结构先行 · 证据落点</text>
+<text x="1031" y="890" fill="#aaa8b5" font-family="'Noto Sans SC','PingFang SC',sans-serif" font-size="11">问题 → 纳甲盘 → 依据 → 追问与复盘</text>
+<text x="1031" y="921" fill="#8eb0a3" font-family="'Noto Sans SC','PingFang SC',sans-serif" font-size="10">此稿示范六爻；塔罗与星盘沿用同一层级。</text>
+<text x="86" y="1082" fill="#777887" font-family="'Noto Sans SC','PingFang SC',sans-serif" font-size="11" letter-spacing="1">CONCEPT BOARD · 400 × 866 MOBILE STUDY · SVG VECTOR</text>
+</svg>

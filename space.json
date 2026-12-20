@@ -1,0 +1,8 @@
+{
+  "description": "塔罗、六爻与七政四余星盘的一体化 Muse 占卜空间。",
+  "entry": "client/dist/index.html",
+  "name": "星象典藏",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "divination-spaces"
+}
