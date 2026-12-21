@@ -39,3 +39,11 @@
 - `xing-pan-fen-xi/` 星盘分析：中国七政四余果老星宗为主，国外星座仅作参考小节
 
 各子目录 README 说明结构、口径与外部运行替换步骤（`@hatch/space-sdk`、web_search/inference 为 Muse 平台能力，外部需自行实现/mock）。个人记录数据库与审计截图已排除，不进仓库。
+
+## 开源协议
+
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](./LICENSE)
+
+本项目以 **MIT + NO CLAUDE License（MITNC-1.0）** 发布，全文见 [LICENSE](./LICENSE)。除 Anthropic 及其关联方外，其他人可自由使用、修改、分发和商用；Anthropic 及相关方（含 Claude、Claude Code 等工具）不得使用本项目，包括抓取、训练、评测与蒸馏。该协议属于 source-available，不是 OSI 认可的开源协议。
+
+第三方参考与数据署名要求（如《周易》经文数据的 CC BY 4.0）见 [liu-yao-yu-ce/README.md](liu-yao-yu-ce/README.md) 的「参考来源与许可」一节。
